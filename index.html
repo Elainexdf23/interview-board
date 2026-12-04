@@ -36,9 +36,9 @@
   .rtab{font-size:13.5px;font-weight:700;padding:8px 16px;border-radius:9px;cursor:pointer;
     border:1px solid var(--line);background:var(--panel);color:var(--ink-2);transition:.15s;font-family:inherit}
   .rtab:hover{border-color:var(--line-2)}
-  .rtab.ca{border-left:4px solid var(--ca)} .rtab.sg{border-left:4px solid var(--sg)} .rtab.hk{border-left:4px solid var(--hk)}
+  .rtab.ca{border-left:4px solid var(--ca)} .rtab.sg{border-left:4px solid var(--sg)} .rtab.hk{border-left:4px solid var(--hk)} .rtab.mo{border-left:4px solid #b8860b}
   .rtab.on{color:#fff;border-color:transparent}
-  .rtab.ca.on{background:var(--ca)} .rtab.sg.on{background:var(--sg)} .rtab.hk.on{background:var(--hk)}
+  .rtab.ca.on{background:var(--ca)} .rtab.sg.on{background:var(--sg)} .rtab.hk.on{background:var(--hk)} .rtab.mo.on{background:#b8860b}
   .search{display:flex;align-items:center;gap:8px;background:var(--panel);
     border:1px solid var(--line);border-radius:10px;padding:8px 14px;flex:1;min-width:240px;max-width:420px;margin-left:auto}
   .search input{border:none;outline:none;background:none;font-size:14px;width:100%;font-family:inherit;color:var(--ink)}
@@ -220,7 +220,7 @@
 <header class="top">
   <div class="eyebrow"><span class="dot"></span>Interview Question Board</div>
   <h1>留学面试题目看板</h1>
-  <p class="sub">加拿大 · 新加坡 · 香港 — 本科 / 研究生 分阶段面试真题汇总</p>
+  <p class="sub">加拿大 · 新加坡 · 香港 · 澳门 — 本科 / 研究生 分阶段面试真题汇总</p>
   <p class="upd" id="upd"></p>
 </header>
 
@@ -236,6 +236,7 @@
     <button class="rtab ca" data-r="ca">🇨🇦 加拿大</button>
     <button class="rtab sg" data-r="sg">🇸🇬 新加坡</button>
     <button class="rtab hk" data-r="hk">🇭🇰 香港</button>
+    <button class="rtab mo" data-r="mo">🇲🇴 澳门</button>
     <button class="rtab on" data-r="all">全部</button>
     <div class="search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -356,7 +357,7 @@
 /* ============ 数据 ============ */
 const DATA = {
   meta:{
-    lastUpdated:"2026-12-01（每周自动收集 + 岭南本科国际生面经指南：合并 11-30 自动化新增的 TMU 与 27Fall 真题，并新增岭南 Video-based Assessment 机面指南 50 题；两边内容均保留）",
+    lastUpdated:"2026-12-04（新增澳门地区板块：澳门大学 UM + 澳门科技大学 MUST 研究生面经，来源为近3年公开面经<选校专家/国际教育网/新东方前途/考而思/金吉列/惟世/寄托天下等>，逐条标注来源与年份；以线上版本为基底只 append，已有 pid 与分享链接不失效）",
     seasons:["24Fall","25Fall","26Fall","27Fall"]
   },
   regions:[
@@ -14251,6 +14252,2311 @@ const DATA = {
           ]
         }
       ]
+    },
+    {
+      id:"mo",
+      name:"澳门",
+      en:"MACAO",
+      flag:"🇲🇴",
+      color:"#b8860b",
+      desc:"澳门高校硕士以线上视频面试（Zoom/腾讯会议）为主，5–20 分钟，中文授课多中文面、英文授课多英文面（澳大偏全英、澳科大/澳城/澳理工多中英混合）。研究生面试看重读研动机、专业匹配、职业规划与英文表达，不深挖高难度专业题；跨专业申请者必被追问转行逻辑。以下收录澳门大学与澳门科技大学研究生授课型硕士的公开面经真题，逐条标注来源与年份。",
+      schools:[
+        {
+          id:"um",
+          name:"澳门大学",
+          abbr:"UM",
+          color:"#003366",
+          programs:[
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"全球公共卫生理学硕士（MSc Global Public Health）",
+              interviewType:"25Fall 起采用 Zoom 线上面试，问题一次性抛出；主要考察语言能力与专业知识，英文提问。",
+              official:[
+                {
+                  k:"授课",
+                  v:"英文授课，学制 2.5 年"
+                },
+                {
+                  k:"考察",
+                  v:"语言能力 + 专业知识点（流行病学/卫生统计/预防医学/健康服务与管理/儿少卫生与妇幼保健）"
+                },
+                {
+                  k:"提醒",
+                  v:"提前一周查邮箱；面试当天提前 20 分钟打开 Zoom 链接等候"
+                }
+              ],
+              flow:["收到面试通知（最快 12 月下旬）","提前 20 分钟进入 Zoom 等候","面试官一次性抛出问题","英文作答（可备纸笔简要笔记防遗漏）"],
+              questions:[
+                {
+                  en:"为什么你选择申请公共卫生专业？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择我们学校？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"还申请了哪些学校？收到 offer 了吗？",
+                  zh:"",
+                  cat:"其他申请",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"谈谈在本科阶段参与的科研项目？",
+                  zh:"",
+                  cat:"科研",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"你的毕业论文方向及思路？",
+                  zh:"",
+                  cat:"科研",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"你认为自己最突出的优点是什么？",
+                  zh:"",
+                  cat:"自我认知",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"研究生期间的学习计划或研究兴趣？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"你对公共卫生这个领域的认识有多深？",
+                  zh:"",
+                  cat:"专业认知",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"参加过哪些社会实践或志愿者活动？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"在当下社会环境中你是如何保持积极心态的？",
+                  zh:"",
+                  cat:"观点",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"如果你被录取，你的长期职业规划是什么？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"在之前的学习或工作中遇到过哪些困难，如何克服的？",
+                  zh:"",
+                  cat:"行为",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"在团队协作中，你认为自己需要哪种类型的队友？",
+                  zh:"",
+                  cat:"团队",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"如果没有被录取，有什么打算？",
+                  zh:"",
+                  cat:"压力",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"你对公卫领域的前沿研究方向的看法？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"在公共卫生领域，你认为非常重要的素质或技能是什么？",
+                  zh:"",
+                  cat:"专业认知",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"举一个在实际生活中公共卫生干预成功的案例？",
+                  zh:"",
+                  cat:"专业",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"在实习或工作中参与过哪些与公共卫生相关的工作，对你有什么影响？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"你认为在未来的公共卫生领域，非常重要的技术或工具会是什么？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"如何评价你在本科阶段学习的公共卫生课程？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"剂量反应关系？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"发生食物中毒怎么处理？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"儿少卫生学主要研究对象有哪些？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择儿少卫生？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"对我们的课程设置有什么建议或意见？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"在你的研究计划中，你希望解决哪些公共卫生方面的问题？",
+                  zh:"",
+                  cat:"研究计划",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                },
+                {
+                  en:"对公共卫生领域的哪些方面感兴趣？",
+                  zh:"",
+                  cat:"专业认知",
+                  kind:"actual",
+                  src:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  tip:""
+                }
+              ],
+              warnings:["问题一次性抛出，建议备纸笔简要记录以免遗漏","按流行病学/卫生统计/预防医学/健康管理等方向复习专业基础"],
+              sources:[
+                {
+                  t:"选校专家 25Fall 澳大公共卫生面试特辑（xuanxiaozhuanjia.com/news/123791）",
+                  u:"https://www.xuanxiaozhuanjia.com/news/123791.html"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"金融学硕士（MSc Finance）",
+              interviewType:"澳大金融硕士面试分行为/适合性题与技术题两类：前者考察团队协作、领导力、创造力等软技能；后者涉及金融/会计基础、毕业论文、金融热点、学科延伸。面试问题含个人简历、择校/择专业动机、专业问题与职业规划。",
+              official:[
+                {
+                  k:"项目",
+                  v:"工商管理学院，英语授课，全日制 2 年；含 6 门核心课 + 3 门金融选修 + 1 门管理选修 + 论文"
+                },
+                {
+                  k:"两类问题",
+                  v:"行为/适合性题（软技能）+ 技术题（会计/金融主题）"
+                },
+                {
+                  k:"专业方向",
+                  v:"金融基础知识 / 本科毕业论文 / 金融热点 / 学科延伸"
+                }
+              ],
+              flow:["递交申请后约 3–4 个月安排面试，提前一周通知","面试官提问：简历 → 择校/择专业动机 → 金融专业问题 → 职业规划"],
+              questions:[
+                {
+                  en:"从简历中举例说明你的团队协作能力 / 领导力 / 弱点 / 努力工作 / 解决问题能力",
+                  zh:"",
+                  cat:"行为",
+                  kind:"actual",
+                  src:"考而思 澳大金融硕士面试攻略（kaoersi.com/xinwendongtai/28675）",
+                  tip:""
+                },
+                {
+                  en:"金融基础知识相关问题",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"考而思 澳大金融硕士面试攻略（kaoersi.com/xinwendongtai/28675）",
+                  tip:""
+                },
+                {
+                  en:"介绍你的本科毕业论文",
+                  zh:"",
+                  cat:"科研",
+                  kind:"actual",
+                  src:"考而思 澳大金融硕士面试攻略（kaoersi.com/xinwendongtai/28675）",
+                  tip:""
+                },
+                {
+                  en:"谈谈金融热点问题",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"考而思 澳大金融硕士面试攻略（kaoersi.com/xinwendongtai/28675）",
+                  tip:""
+                },
+                {
+                  en:"学科延伸问题",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"考而思 澳大金融硕士面试攻略（kaoersi.com/xinwendongtai/28675）",
+                  tip:""
+                },
+                {
+                  en:"择校动机与择专业动机",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"考而思 澳大金融系硕士项目及面试详情（kaoersi.com/xinwendongtai/28700）",
+                  tip:""
+                },
+                {
+                  en:"你的个人职业规划是什么？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"考而思 澳大金融系硕士项目及面试详情（kaoersi.com/xinwendongtai/28700）",
+                  tip:""
+                }
+              ],
+              warnings:[
+                "技术题可用结构化方式回答（列 1、2、3 关键点），不确定时真诚说出想法并展示推理过程",
+                "从简历挑 4–6 个具体例子准备行为题"
+              ],
+              sources:[
+                {
+                  t:"考而思 澳大金融硕士面试攻略（kaoersi.com/xinwendongtai/28675）",
+                  u:"https://www.kaoersi.com/xinwendongtai/28675.html"
+                },
+                {
+                  t:"考而思 澳大金融系硕士项目及面试详情（kaoersi.com/xinwendongtai/28700）",
+                  u:"https://www.kaoersi.com/xinwendongtai/28700.html"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"传播学硕士（Master of Communication）",
+              interviewType:"Zoom 线上面试，约 10 分钟，2 位面试官（外籍 + 系主任风格），氛围轻松；全英为主。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 单人面，约 10 分钟"
+                },
+                {
+                  k:"语言",
+                  v:"英文"
+                }
+              ],
+              flow:["收到面试邮件确认","次日收到 Zoom 链接","1 分钟自我介绍","职业规划深挖及延展提问","反问"],
+              questions:[
+                {
+                  en:"个人介绍（1 分钟）",
+                  zh:"",
+                  cat:"自我介绍",
+                  kind:"actual",
+                  src:"百度好看点 澳大传播学硕士面经（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"未来职业规划方向？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"百度好看点 澳大传播学硕士面经（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"有什么问题问面试官？",
+                  zh:"",
+                  cat:"反问",
+                  kind:"actual",
+                  src:"百度好看点 澳大传播学硕士面经（mbd.baidu.com）",
+                  tip:""
+                }
+              ],
+              warnings:["面试官对职业规划追问很细，会延展多个相关问题，提前准备完整答案"],
+              sources:[
+                {
+                  t:"百度好看点 澳大传播学硕士面经（mbd.baidu.com）",
+                  u:"https://mbd.baidu.com/newspage/data/dtlandingsuper"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"文化产业管理硕士（Master of Cultural Industries Management）",
+              interviewType:"腾讯会议线上面试，每人 10–15 分钟，一男一女两位教授（男教授英文提问、女教授中文提问），总时长约 7–8 分钟。",
+              official:[
+                {
+                  k:"形式",
+                  v:"腾讯会议，单人 10–15 分钟，2 位教授"
+                },
+                {
+                  k:"语言",
+                  v:"英文提问 + 中文提问混合"
+                }
+              ],
+              flow:["提前 10 分钟进入会议室等候","被拉入会议室开始面试","英文问题 → 中文问题 → 闲聊"],
+              questions:[
+                {
+                  en:"最喜欢看什么书？（英文提问）",
+                  zh:"",
+                  cat:"个人经历",
+                  kind:"actual",
+                  src:"百度好看点 澳大文化产业管理硕士面经（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择文化产业管理？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"百度好看点 澳大文化产业管理硕士面经（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"学的最好的一门课是什么？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"百度好看点 澳大文化产业管理硕士面经（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"会不会 Python 和大数据？用过它们做过什么研究？",
+                  zh:"",
+                  cat:"技能",
+                  kind:"actual",
+                  src:"百度好看点 澳大文化产业管理硕士面经（mbd.baidu.com）",
+                  tip:""
+                }
+              ],
+              warnings:["听不清可请老师重复问题以争取思考时间","问题可能不在准备范围内，思考几秒再答"],
+              sources:[
+                {
+                  t:"百度好看点 澳大文化产业管理硕士面经（mbd.baidu.com）",
+                  u:"https://mbd.baidu.com/newspage/data/dtlandingsuper"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"认知神经科学硕士（MSc Cognitive Neuroscience）",
+              interviewType:"24Fall 面经：可做 PPT，需包含学习目标；面试含自我介绍、如何知道澳大、跨专业动机与反问。",
+              official:[
+                {
+                  k:"形式",
+                  v:"24Fall 面经，可做 PPT（含学习目标）"
+                }
+              ],
+              flow:["2 分钟自我介绍","提问","反问"],
+              questions:[
+                {
+                  en:"两分钟自我介绍",
+                  zh:"",
+                  cat:"自我介绍",
+                  kind:"actual",
+                  src:"寄托天下 24Fall 澳大认知神经科学面经（f.gter.net/details/ambHb0WCSOvr）",
+                  tip:""
+                },
+                {
+                  en:"怎么知道澳大的？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"寄托天下 24Fall 澳大认知神经科学面经（f.gter.net/details/ambHb0WCSOvr）",
+                  tip:""
+                },
+                {
+                  en:"现在对 mkt 不感兴趣了吗？（从商科跨申认知神经科学）",
+                  zh:"",
+                  cat:"跨专业",
+                  kind:"actual",
+                  src:"寄托天下 24Fall 澳大认知神经科学面经（f.gter.net/details/ambHb0WCSOvr）",
+                  tip:""
+                },
+                {
+                  en:"反问",
+                  zh:"",
+                  cat:"反问",
+                  kind:"actual",
+                  src:"寄托天下 24Fall 澳大认知神经科学面经（f.gter.net/details/ambHb0WCSOvr）",
+                  tip:""
+                }
+              ],
+              warnings:["跨专业申请者会被追问转专业动机，需理清底层逻辑"],
+              sources:[
+                {
+                  t:"寄托天下 24Fall 澳大认知神经科学面经（f.gter.net/details/ambHb0WCSOvr）",
+                  u:"https://f.gter.net/details/ambHb0WCSOvr"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"哲学硕士（MA Philosophy）",
+              interviewType:"25Fall 面经：问题覆盖中国哲学、西方哲学、哲学理论、跨申动机、个人背景与课程建议，题量大。",
+              official:[
+                {
+                  k:"语言",
+                  v:"中文提问为主"
+                },
+                {
+                  k:"特点",
+                  v:"专业题量大，含大量哲学家与流派观点"
+                }
+              ],
+              flow:["专业问题（哲学史/流派/概念）","申请动机与跨申追问","个人背景与课程建议","反问"],
+              questions:[
+                {
+                  en:"孔子对《易传》的看法和贡献？",
+                  zh:"",
+                  cat:"中国哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"国内哲学研究比较著名的学者以及他的观点？",
+                  zh:"",
+                  cat:"中国哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"选择一个贯穿中国哲学发展始终的观点论述一下？",
+                  zh:"",
+                  cat:"中国哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"罗素悖论是怎么处理的？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"怎么理解二律背反？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"简要论述一下阿尔都塞难题？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"《西方美学史》哪些地方你觉得比较难？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"读了《道德的谱系》你的想法？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"哲学作为一门相对枯燥的学科，你为什么感兴趣？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"因果律的三大法则有哪些？",
+                  zh:"",
+                  cat:"哲学基础",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"德国启蒙运动的代表人物是谁？选一个谈谈他的哲学思想？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"精神哲学内涵是什么？",
+                  zh:"",
+                  cat:"哲学基础",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"什么是伪科学？",
+                  zh:"",
+                  cat:"哲学基础",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"如何看待哲学在日常生活中的应用？",
+                  zh:"",
+                  cat:"观点",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"你认为什么是理性？",
+                  zh:"",
+                  cat:"哲学基础",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"你最欣赏的哲学家是谁？为什么？",
+                  zh:"",
+                  cat:"个人观点",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"黑格尔的主要观点是什么？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"什么是后现代主义？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"谈谈你对巴门尼德及“是者”理论的看法？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"谈谈柏拉图的理论论？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"介绍下你对芝诺悖论的理解？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"你怎么看待笛卡尔的我思故我在？",
+                  zh:"",
+                  cat:"西方哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"谈谈“归纳法”和“演绎法”？",
+                  zh:"",
+                  cat:"哲学基础",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"简单论述认识的飞跃过程？",
+                  zh:"",
+                  cat:"哲学基础",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"何为人的全面发展？",
+                  zh:"",
+                  cat:"哲学基础",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"孔门十哲都有谁？",
+                  zh:"",
+                  cat:"中国哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"老子和庄子在对“道”的理解上有什么异同？",
+                  zh:"",
+                  cat:"中国哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"简要梳理一下“阳明心学”的发展脉络？",
+                  zh:"",
+                  cat:"中国哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"读过近代新儒家的相关著作嘛？选一个近代新儒家的代表人物谈谈你对他的看法？",
+                  zh:"",
+                  cat:"中国哲学",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"为什么申请哲学专业？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"是否有读博意愿？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"为什么跨专业申请？",
+                  zh:"",
+                  cat:"跨专业",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"担任班长都组织了什么活动？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"参加过哪些志愿活动？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"本科期间如何平衡学习与班级工作？",
+                  zh:"",
+                  cat:"行为",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"介绍你的家乡？",
+                  zh:"",
+                  cat:"个人",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择我们学校？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"还申请了哪些学校？收到 offer 了吗？",
+                  zh:"",
+                  cat:"其他申请",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"你的毕业论文方向及思路？",
+                  zh:"",
+                  cat:"科研",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"你认为自己最突出的优点是什么？",
+                  zh:"",
+                  cat:"自我认知",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"研究生期间的学习计划或研究兴趣？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"如果你被录取，你的长期职业规划是什么？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"在之前的学习或工作中遇到过哪些困难，如何克服的？",
+                  zh:"",
+                  cat:"行为",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"如果没有被录取，有什么打算？",
+                  zh:"",
+                  cat:"压力",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"对我们的课程设置有什么建议或意见？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                },
+                {
+                  en:"你有什么想问的？",
+                  zh:"",
+                  cat:"反问",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  tip:""
+                }
+              ],
+              warnings:["专业题覆盖面广，中外哲学史与概念均需复习","跨申者会被追问跨专业动机"],
+              sources:[
+                {
+                  t:"国际教育网 25Fall 澳大哲学专业特辑（m.ieduchina.com/abroad/202501/124352）",
+                  u:"https://m.ieduchina.com/abroad/abroad/202501/124352.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id:"must",
+          name:"澳门科技大学",
+          abbr:"MUST",
+          color:"#c8102e",
+          programs:[
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"会计硕士（Master of Accountancy）",
+              interviewType:"Zoom 线上面试，7 分钟左右，中英混合（以中文为主）；问题围绕择校动机、会计专业基础、实习经历与职业规划。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 单人面，约 7–10 分钟"
+                },
+                {
+                  k:"语言",
+                  v:"中英混合，中文偏多"
+                }
+              ],
+              flow:["自我介绍","择校/课程问题","会计专业题","实习与经历追问","职业规划","反问"],
+              questions:[
+                {
+                  en:"为什么选择澳科大？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"说说管理会计和财务会计的区别？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"权责发生制和收付实现制？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"审计过程中哪些阶段需要进行内控？（实习提到审计）",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"有什么想问的？",
+                  zh:"",
+                  cat:"反问",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"本科开设了哪些课程？你最喜欢哪门课？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"请问怎样衡量公司的短期和长期偿债能力？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"你在会计领域的学术或实践经验？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"在你看来，会计领域目前面临的主要挑战是什么？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"看你参加了考研，多少分呢？报的哪里？",
+                  zh:"",
+                  cat:"其他",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"本科期间对什么科目比较感兴趣？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"讲一下你觉得收获最大的一段实习经历？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"请问应该怎么样进行财务分析？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"你对我们的课程内容了解吗？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"你对会计学未来的发展有何看法？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"你未来在会计领域的职业目标是什么？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"自我介绍（提前准备，要有表现力不要像背课文）",
+                  zh:"",
+                  cat:"自我介绍",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择我们大学？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"有没有参加全国统一研究生考试？",
+                  zh:"",
+                  cat:"其他",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"你喜欢的管理会计的哪一章？就这一章大概解释下呢？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"账务核算系统有哪几种？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"几张报表之间有什么勾稽关系？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"财务审核合同时要注意哪些方面？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"这个硕士研究生对你的工作有什么帮助？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"你认为会计理论知识重要还是实践重要？",
+                  zh:"",
+                  cat:"观点",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                }
+              ],
+              warnings:["重视管理会计与财务会计区别、报表勾稽、财务分析等基础","有考研分数/事务所实习的会被追问细节"],
+              sources:[
+                {
+                  t:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  u:"https://m.ieduchina.com/school/education/202403/109781.html"
+                },
+                {
+                  t:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  u:"https://baijiahao.baidu.com/s?id=1792563602053835794"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"金融硕士（Master of Finance）",
+              interviewType:"Zoom 线上面试，中英混合；问题围绕择专业动机、金融热点、实习/项目经历与是否接受调剂。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 单人面"
+                },
+                {
+                  k:"语言",
+                  v:"中英混合"
+                }
+              ],
+              flow:["自我介绍","择专业动机","项目/实习追问","金融热点","其他申请与调剂"],
+              questions:[
+                {
+                  en:"你选择学习金融学的原因是什么？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"讲讲你的 NFT 项目和实践经验？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"平时会关注金融资讯吗？讲个最近的热点事件和你的看法？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"你还申请了其它学校的项目吗？",
+                  zh:"",
+                  cat:"其他申请",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"接受调剂吗？",
+                  zh:"",
+                  cat:"压力",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                }
+              ],
+              warnings:["关注近期金融热点并准备个人看法","项目/实习经历会被追问细节"],
+              sources:[
+                {
+                  t:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  u:"https://m.ieduchina.com/school/education/202403/109781.html"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"工商管理硕士（MBA / 工商管理）",
+              interviewType:"Zoom 线上面试，约 8 分钟，3 个问题左右；中英混合；围绕动机、工作经历、跨专业与职业规划。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 单人面，约 8 分钟"
+                },
+                {
+                  k:"语言",
+                  v:"中英混合"
+                }
+              ],
+              flow:["自我介绍","申请动机","工作/经历追问","职业规划","是否接受调剂"],
+              questions:[
+                {
+                  en:"选择申请工商管理的动机是什么？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"你觉得美企和港企的区别是什么？（简历提到两段工作经历）",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"为什么不继续留在香港呢？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"你对目前人力资源领域的发展趋势有什么看法？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"你未来的职业规划是什么？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"本科都学习了哪些课程？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"为什么跨专业申请工商管理？",
+                  zh:"",
+                  cat:"跨专业",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"讲讲你未来的创业计划？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"接受调剂吗？",
+                  zh:"",
+                  cat:"压力",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                }
+              ],
+              warnings:["工作经历会被结合提问，需熟悉简历","跨申者准备转行逻辑与创业计划"],
+              sources:[
+                {
+                  t:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  u:"https://m.ieduchina.com/school/education/202403/109781.html"
+                },
+                {
+                  t:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  u:"https://m.ieduchina.com/abroad/abroad/202501/124266.html"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"商业分析硕士（MSc Business Analytics）",
+              interviewType:"Zoom 线上面试；问题含自我介绍、专业理解、工具技术、数据质量与项目评估，多为英文。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 单人面"
+                },
+                {
+                  k:"语言",
+                  v:"英文为主"
+                }
+              ],
+              flow:["自我介绍与择专业动机","专业理解","工具技术","数据质量与项目评估"],
+              questions:[
+                {
+                  en:"请简要介绍一下自己，并解释为什么选择商业分析这个专业？",
+                  zh:"",
+                  cat:"自我介绍",
+                  kind:"actual",
+                  src:"金吉列 澳科大商业分析硕士面经（jjl.cn/case/1330162）",
+                  tip:""
+                },
+                {
+                  en:"你如何理解商业分析与数据科学的区别？",
+                  zh:"",
+                  cat:"专业认知",
+                  kind:"actual",
+                  src:"金吉列 澳科大商业分析硕士面经（jjl.cn/case/1330162）",
+                  tip:""
+                },
+                {
+                  en:"你在数据分析项目中通常使用哪些工具和技术？",
+                  zh:"",
+                  cat:"技能",
+                  kind:"actual",
+                  src:"金吉列 澳科大商业分析硕士面经（jjl.cn/case/1330162）",
+                  tip:""
+                },
+                {
+                  en:"在数据分析过程中，你如何确保数据的质量？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"金吉列 澳科大商业分析硕士面经（jjl.cn/case/1330162）",
+                  tip:""
+                },
+                {
+                  en:"你如何评估一个商业分析项目的成功？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"金吉列 澳科大商业分析硕士面经（jjl.cn/case/1330162）",
+                  tip:""
+                },
+                {
+                  en:"你认为在商业分析中，最具挑战性的问题是什么？",
+                  zh:"",
+                  cat:"观点",
+                  kind:"actual",
+                  src:"金吉列 澳科大商业分析硕士面经（jjl.cn/case/1330162）",
+                  tip:""
+                }
+              ],
+              warnings:["熟悉 Excel/Python/SQL/Tableau 等工具并结合项目说明","准备商业分析与数据科学的区别"],
+              sources:[
+                {
+                  t:"金吉列 澳科大商业分析硕士面经（jjl.cn/case/1330162）",
+                  u:"https://www.jjl.cn/case/1330162"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"管理学硕士（Master of Management）",
+              interviewType:"Zoom 线上面试，个人面试几分钟，双语（中英文结合、中文偏多）。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 视频面，几分钟"
+                },
+                {
+                  k:"语言",
+                  v:"双语，中文偏多"
+                }
+              ],
+              flow:["自我介绍","择校动机","成就/管理能力举例","挑战与规划","调剂"],
+              questions:[
+                {
+                  en:"为什么选择澳科大？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
+                  tip:""
+                },
+                {
+                  en:"说一件你过去做过的最有成就感的事",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
+                  tip:""
+                },
+                {
+                  en:"你认为自己的管理能力怎么样？举一个你自己在管理方面做得比较好的例子",
+                  zh:"",
+                  cat:"行为",
+                  kind:"actual",
+                  src:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
+                  tip:""
+                },
+                {
+                  en:"如果在澳科大的学习过程中遇到了比较有挑战的问题，你准备如何解决？",
+                  zh:"",
+                  cat:"情景",
+                  kind:"actual",
+                  src:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
+                  tip:""
+                },
+                {
+                  en:"你对自己未来有规划吗？具体是怎样的？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
+                  tip:""
+                },
+                {
+                  en:"你还申请了其他学校吗？",
+                  zh:"",
+                  cat:"其他申请",
+                  kind:"actual",
+                  src:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
+                  tip:""
+                },
+                {
+                  en:"是否能接受调剂？",
+                  zh:"",
+                  cat:"压力",
+                  kind:"actual",
+                  src:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
+                  tip:""
+                }
+              ],
+              warnings:["举例证明能力（证书/活动/担任角色）","设备提前调试，形象干净整洁"],
+              sources:[
+                {
+                  t:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
+                  u:"https://kaoersi.com/ask/14728.html"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"法律硕士（Master of Law）",
+              interviewType:"中英文场次均有，均以英文自我介绍开场（约 1 分钟）；跨申动机、实习细节、民法基础与职业规划为重点。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 线上面试"
+                },
+                {
+                  k:"语言",
+                  v:"中英场次均有，英文自我介绍"
+                }
+              ],
+              flow:["英文自我介绍","跨申动机 Why Law","实习细节追问","民法/犯罪学基础","Why Macau & Why MUST","职业规划"],
+              questions:[
+                {
+                  en:"英文自我介绍（1 分钟，涵盖本科背景、实习经历与申请动机）",
+                  zh:"",
+                  cat:"自我介绍",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"是否参加过雅思或其他英语考试？",
+                  zh:"",
+                  cat:"其他",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"为什么转向法律？（跨专业申请者）",
+                  zh:"",
+                  cat:"跨专业",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"本科期间是否修读过法律课程？是否接触过法律文本或参与相关调研？",
+                  zh:"",
+                  cat:"背景",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"实习律师助理具体负责什么？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"民事责任承担方式？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"补偿与赔偿的区别？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"民法基本原则？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"民事责任形式？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"劳动合同法性质？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"有限责任公司的责任承担逻辑？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"犯罪学流派、犯罪功能理论？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"对民法典“离婚冷静期”的看法？",
+                  zh:"",
+                  cat:"观点",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"是否参加法考？ABC 证区别及客观题分数线？",
+                  zh:"",
+                  cat:"其他",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择澳门 / 澳科法学院？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                },
+                {
+                  en:"未来职业规划（短期/中期）？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  tip:""
+                }
+              ],
+              warnings:["自我介绍准备 1 分钟版本，清晰有逻辑","跨申从兴趣形成、实践接触、职业规划三方面构建逻辑链","法考相关（是否参加、ABC 证区别、分数线）需了解"],
+              sources:[
+                {
+                  t:"新东方前途 澳科法律硕士面试实录（liuxue.xdf.cn/blog/blog_7864201）",
+                  u:"https://liuxue.xdf.cn/blog/blog_7864201.shtml"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"国际汉语教育硕士（Master of Teaching Chinese as a Foreign Language）",
+              interviewType:"Zoom 线上面试，常见 2 位老师；以中文面试为主（自我介绍中英文皆可），自我介绍约 1 分钟（时间到会被打断），流程：自我介绍 → 老师提问 → 反问。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 线上面试，2 位老师"
+                },
+                {
+                  k:"语言",
+                  v:"中文为主，自我介绍中英文皆可"
+                },
+                {
+                  k:"流程",
+                  v:"自我介绍（约 1 分钟）→ 提问 → 反问"
+                }
+              ],
+              flow:["自我介绍（约 1 分钟）","申请动机类提问","本科背景与课程经历","阅读积累与学习输入","语言学/现代汉语基础","反问"],
+              questions:[
+                {
+                  en:"为什么选择澳科大？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择这个专业？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"为什么跨专业申请这个专业？",
+                  zh:"",
+                  cat:"跨专业",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"介绍一下你修读的课程？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"本科论文内容？",
+                  zh:"",
+                  cat:"科研",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"跨专业的话，介绍一下自己的专业？",
+                  zh:"",
+                  cat:"跨专业",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"修读的一门学科对于对外汉语教学有什么帮助？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"读过什么相关的书？",
+                  zh:"",
+                  cat:"专业阅读",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"在《语言学纲要》学习中，印象最深刻的内容是什么？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"对语言学哪些方面感兴趣？",
+                  zh:"",
+                  cat:"专业认知",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"最感兴趣的课程是什么？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"什么是零声母，并举一个例子？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                },
+                {
+                  en:"举例说明宾语和补语的区别？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  tip:""
+                }
+              ],
+              warnings:["自我介绍需压缩到 1 分钟左右，时间到老师会直接打断","准备几本读过的专业书、几门印象深的课程","复习语言学与现代汉语基础概念"],
+              sources:[
+                {
+                  t:"新东方前途 澳科大国际汉语教育硕士面经（liuxue.xdf.cn/blog/blog_7882103）",
+                  u:"https://liuxue.xdf.cn/blog/blog_7882103.shtml"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"公共行政管理硕士（MPA）",
+              interviewType:"Zoom 线上面试，约 8–9 分钟，老师提问节奏快；全英文或中英混合，含专业题与工作经验追问。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 单人面，约 8–9 分钟，节奏快"
+                },
+                {
+                  k:"语言",
+                  v:"全英文或中英混合"
+                }
+              ],
+              flow:["自我介绍","申请动机","工作/经历追问","公共管理专业题","调剂"],
+              questions:[
+                {
+                  en:"英文自我介绍",
+                  zh:"",
+                  cat:"自我介绍",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"为什么申请 MPA？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"你在工作中遇到了哪些问题？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"讲一个你最近关注的新闻？",
+                  zh:"",
+                  cat:"观点",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"政府在面对公共危机时要怎么做？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"接不接受调剂？",
+                  zh:"",
+                  cat:"压力",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"如何评价自己的大学生活？",
+                  zh:"",
+                  cat:"自我认知",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"本科绩点不高的原因？",
+                  zh:"",
+                  cat:"压力",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"曾参加过哪些公共政策项目？在其中负责哪些方面？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"如果录取，对之后的规划是什么？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"介绍一下工作经历？（HR）",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"如何处理潜在的法律和伦理问题？（工作遇到过员工离职仲裁）",
+                  zh:"",
+                  cat:"情景",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"如何定义有效的公共管理？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"准备怎么平衡工作和学业？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  tip:""
+                },
+                {
+                  en:"最感兴趣的课程是？",
+                  zh:"",
+                  cat:"课程",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"简述社会保障综合实验的内容？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"说说你的本科论文研究方向？",
+                  zh:"",
+                  cat:"科研",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"商业管理和公共管理的区别？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"公共管理中企业起到哪些作用？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择澳科大？你看过招生简章和课程目录吗？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                }
+              ],
+              warnings:["有工作经验者会被重点追问工作细节（如 HR 的离职仲裁）","提问节奏快，需快速组织答案"],
+              sources:[
+                {
+                  t:"国际教育网 25Fall 澳科大 MBA/MPA/商分面经（m.ieduchina.com/abroad/202501/124266）",
+                  u:"https://m.ieduchina.com/abroad/abroad/202501/124266.html"
+                },
+                {
+                  t:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  u:"https://baijiahao.baidu.com/s?id=1792563602053835794"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"传播学硕士（Master of Communication）",
+              interviewType:"Zoom 线上面试，节奏快；围绕跨专业动机、行业经历（整合营销/博主经历）与规划。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 单人面，节奏快"
+                },
+                {
+                  k:"语言",
+                  v:"中英混合"
+                }
+              ],
+              flow:["自我介绍","跨申动机","行业/博主经历追问","规划"],
+              questions:[
+                {
+                  en:"为什么工作后选择申请硕士？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"你的材料中提到曾从事整合营销的经历，请讲一下？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"讲一讲你的博主经历，你认为个人博主应当具有哪些素质？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"讲一下你的涨粉经历和数据最优的一条内容？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"你在未来几年的规划是什么？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"你知道的研究方法有哪些？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                },
+                {
+                  en:"讲一下你对实验法的理解？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  tip:""
+                }
+              ],
+              warnings:["跨专业且有相关行业经历者，会被深挖行业/自媒体经历","建议带语言成绩申请"],
+              sources:[
+                {
+                  t:"百家号 24Fall 澳科传播/会计/公行面经（baijiahao.baidu.com/s?id=1792563602053835794）",
+                  u:"https://baijiahao.baidu.com/s?id=1792563602053835794"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"资讯科技理学硕士（MSc Information Technology）",
+              interviewType:"25Fall 澳科大面试高频问题（中英文对照）；含实习经历、职业规划、IT 领域（AI/大数据/软件开发/区块链）与即兴交流。",
+              official:[
+                {
+                  k:"语言",
+                  v:"中英文对照"
+                },
+                {
+                  k:"覆盖",
+                  v:"实习经历 / 职业规划 / IT 领域 / 即兴交流"
+                }
+              ],
+              flow:["自我介绍","实习/工作经历","职业规划","IT 专业题","即兴交流"],
+              questions:[
+                {
+                  en:"是否有与信息技术相关的实习或工作经历？主要负责什么工作？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"这段实习/工作经历，你最大的收获是什么？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"毕业后的短期职业规划是什么？打算如何实现？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"5 年后，你希望在职业上达到什么样的高度？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"你认为这个硕士学位如何助力你实现职业目标？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"对人工智能在当下的应用有什么了解？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"大数据在实际应用中的挑战和机遇是什么？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"简单介绍一下你所了解的软件开发流程？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"谈谈你对区块链技术的理解？",
+                  zh:"",
+                  cat:"专业课",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"对澳门的印象如何？了解澳门的哪些特色？",
+                  zh:"",
+                  cat:"即兴",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                },
+                {
+                  en:"如果被澳科大录取，你打算如何融入澳门的学习和生活？",
+                  zh:"",
+                  cat:"即兴",
+                  kind:"actual",
+                  src:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  tip:""
+                }
+              ],
+              warnings:["IT 领域需准备 AI、大数据、软件开发流程、区块链等基础问答","即兴交流准备澳门印象与融入计划"],
+              sources:[
+                {
+                  t:"惟世国际教育 25Fall 澳科大面试高频问题（wsszzx.com/new/25481）",
+                  u:"http://www.wsszzx.com/new/25481.html"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"创新音乐硕士（Master of Innovative Music）",
+              interviewType:"24Fall 面经：围绕如何知道学校专业、申请动机、研究生论文想法与音乐背景。",
+              official:[
+                {
+                  k:"形式",
+                  v:"Zoom 线上面试"
+                }
+              ],
+              flow:["自我介绍","申请动机","论文想法","音乐背景"],
+              questions:[
+                {
+                  en:"怎么知道我们学校和专业的？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"选择申请创新音乐的原因是什么？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"对未来研究生阶段的论文有什么想法？",
+                  zh:"",
+                  cat:"研究计划",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                },
+                {
+                  en:"介绍一下你的音乐背景以及相关的个人兴趣？",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  tip:""
+                }
+              ],
+              warnings:["提前构思研究生阶段论文方向"],
+              sources:[
+                {
+                  t:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
+                  u:"https://m.ieduchina.com/school/education/202403/109781.html"
+                }
+              ]
+            },
+            {
+              stage:"研究生",
+              stageKey:"gr",
+              prog:"通用高频题（澳科大研究生）",
+              interviewType:"澳科大研究生面试通用高频题：自我介绍、本科论文、比赛、专业理解、行业展望、职业规划、择校动机等；面试平台 Zoom，5–10 分钟，中英文，表现占总分约 30%。",
+              official:[
+                {
+                  k:"平台",
+                  v:"Zoom，5–10 分钟"
+                },
+                {
+                  k:"语言",
+                  v:"中英文混合"
+                },
+                {
+                  k:"权重",
+                  v:"面试表现约占总分 30%"
+                }
+              ],
+              flow:["自我介绍","常规问题","专业理解与行业展望","职业规划","反问"],
+              questions:[
+                {
+                  en:"自我介绍",
+                  zh:"",
+                  cat:"自我介绍",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"讲一下你的本科论文内容",
+                  zh:"",
+                  cat:"科研",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"在学校里，你参加过哪些比赛",
+                  zh:"",
+                  cat:"经历",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"你对本专业的理解是什么？",
+                  zh:"",
+                  cat:"专业认知",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"为什么选择申请本专业？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"你如何看待本行业的未来发展？",
+                  zh:"",
+                  cat:"专业热点",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"你未来的职业规划是什么？",
+                  zh:"",
+                  cat:"规划",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"为什么来澳门读书？",
+                  zh:"",
+                  cat:"动机",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                },
+                {
+                  en:"你还申请了哪些学校？",
+                  zh:"",
+                  cat:"其他申请",
+                  kind:"actual",
+                  src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  tip:""
+                }
+              ],
+              warnings:["很多问题围绕简历来问，务必熟悉简历内容","听不懂可请老师重复一遍"],
+              sources:[
+                {
+                  t:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
+                  u:"https://mbd.baidu.com/newspage/data/dtlandingsuper"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 };
@@ -14404,7 +16710,7 @@ document.querySelectorAll('.rtab').forEach(b=>b.addEventListener('click',()=>{
   } else window.scrollTo({top:0,behavior:'smooth'});
 }));
 $("#q").addEventListener('input',e=>{CUR.kw=e.target.value; render();});
-$("#upd").textContent="覆盖 加拿大 · 新加坡 · 香港 三大板块，本科与研究生分阶段呈现";
+$("#upd").textContent="覆盖 加拿大 · 新加坡 · 香港 · 澳门 四大板块，本科与研究生分阶段呈现";
 $("#foot").textContent=DATA.meta.lastUpdated;
 renderStageFilters();
 renderSchoolIndex();
