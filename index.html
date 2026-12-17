@@ -1,360 +1,717 @@
 <!DOCTYPE html>
+
 <!-- FILE: index.html ｜ GitHub Pages 首页（线上看板主入口，必须保留此文件名） ｜ 更新：2026-11-30 -->
+
 <html lang="zh-CN">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
 <title>留学面试题目看板 · 加拿大 / 新加坡 / 香港</title>
+
 <style>
+
   :root{
+
     --bg:#f6f5f3;--panel:#fff;--panel-2:#faf9f7;
+
     --line:#e4e0da;--line-2:#d6d1c9;
+
     --ink:#1f1d1a;--ink-2:#4a4640;--ink-3:#7d766d;
+
     --accent:#e8734a;--accent-soft:#fdf1ec;
+
     --shadow:0 1px 3px rgba(31,29,26,.06),0 8px 24px rgba(31,29,26,.05);
+
     --ca:#d52b1e;--sg:#ef7d00;--hk:#d4002a;
+
   }
+
   *{box-sizing:border-box;margin:0;padding:0}
+
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+
     background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px 80px}
 
+
+
   header.top{padding:42px 0 22px;border-bottom:1px solid var(--line);margin-bottom:0}
+
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+
     letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+
     background:var(--accent-soft);padding:6px 12px;border-radius:100px;margin-bottom:14px}
+
   .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);
+
     box-shadow:0 0 0 3px rgba(232,115,74,.18)}
+
   h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+
   .sub{color:var(--ink-2);font-size:15px}
+
   .upd{font-size:12.5px;color:var(--ink-3);margin-top:9px}
 
+
+
   /* sticky nav */
+
   .nav{position:sticky;top:0;z-index:30;background:rgba(246,245,243,.92);backdrop-filter:blur(8px);
+
     border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px}
+
   .nav .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
   .rtab{font-size:13.5px;font-weight:700;padding:8px 16px;border-radius:9px;cursor:pointer;
+
     border:1px solid var(--line);background:var(--panel);color:var(--ink-2);transition:.15s;font-family:inherit}
+
   .rtab:hover{border-color:var(--line-2)}
+
   .rtab.ca{border-left:4px solid var(--ca)} .rtab.sg{border-left:4px solid var(--sg)} .rtab.hk{border-left:4px solid var(--hk)} .rtab.mo{border-left:4px solid #b8860b}
+
   .rtab.on{color:#fff;border-color:transparent}
+
   .rtab.ca.on{background:var(--ca)} .rtab.sg.on{background:var(--sg)} .rtab.hk.on{background:var(--hk)} .rtab.mo.on{background:#b8860b}
+
   .search{display:flex;align-items:center;gap:8px;background:var(--panel);
+
     border:1px solid var(--line);border-radius:10px;padding:8px 14px;flex:1;min-width:240px;max-width:420px;margin-left:auto}
+
   .search input{border:none;outline:none;background:none;font-size:14px;width:100%;font-family:inherit;color:var(--ink)}
+
   .search svg{color:var(--ink-3);flex-shrink:0}
 
+
+
   /* school index row */
+
   .srow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+
   .srow .lbl{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:4px;flex-shrink:0}
+
   .stab{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:8px;cursor:pointer;
+
     border:1px solid var(--line);background:var(--panel);color:var(--ink-2);transition:.15s;font-family:inherit;
+
     display:inline-flex;align-items:center;gap:6px}
+
   .stab .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
   .stab:hover{border-color:var(--line-2);color:var(--ink)}
+
   .stab.on{background:var(--ink);color:#fff;border-color:transparent}
 
+
+
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:18px 0 6px}
+
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+
   .stat .n{font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+
   .stat .l{font-size:12px;color:var(--ink-3);margin-top:2px}
+
   .stat.hi .n{color:var(--accent)}
 
+
+
   /* region section */
+
   .region{padding-top:30px;scroll-margin-top:64px}
+
   .rhead{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+
   .rhead .flag{font-size:26px}
+
   .rhead h2{font-size:23px;font-weight:700;letter-spacing:-.01em}
+
   .rhead .en{color:var(--ink-3);font-size:13px;font-weight:600;letter-spacing:.05em}
+
   .rline{height:3px;border-radius:2px;margin:10px 0 6px}
+
   .rdesc{font-size:13.5px;color:var(--ink-3);margin-bottom:14px}
 
+
+
   .school{margin:20px 0 8px;display:flex;align-items:center;gap:10px;scroll-margin-top:120px}
+
   .school .badge{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+
     font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+
   .school h3{font-size:17px;font-weight:700}
+
   .school .sc{font-size:12.5px;color:var(--ink-3)}
 
+
+
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+
   .card:hover{box-shadow:var(--shadow);border-color:var(--line-2)}
+
   .card-h{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+
   .stage{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+
   .stage.ug{background:#e8f0fb;color:#1f5fa6} .stage.gr{background:#f0e9fb;color:#6a3fb0}
+
   .card-h h4{font-size:16px;font-weight:700;line-height:1.3;margin-bottom:3px}
+
   .itype{font-size:12.5px;color:var(--ink-2);margin-top:6px;padding:7px 10px;background:var(--panel-2);border-radius:8px;border:1px solid var(--line)}
+
   .itype b{color:var(--ink)}
 
+
+
   .card-b{padding:13px 18px 4px;flex:1}
+
   .blk{margin-bottom:13px}
+
   .blk-t{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+
   .blk-t::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--accent)}
+
   .off{display:flex;gap:8px;font-size:13px;padding:3px 0}
+
   .off .k{color:var(--ink-3);min-width:84px;flex-shrink:0}
+
   .off .v{color:var(--ink-2)}
+
   .flow{list-style:none;counter-reset:f}
+
   .flow li{counter-increment:f;font-size:13px;color:var(--ink-2);padding:4px 0 4px 26px;position:relative}
+
   .flow li::before{content:counter(f);position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;
+
     background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
 
+
+
   .q{display:flex;gap:9px;padding:9px 0;border-top:1px dashed var(--line-2)}
+
   .q .tag{flex-shrink:0;font-size:10px;font-weight:800;padding:3px 7px;border-radius:5px;height:fit-content;white-space:nowrap;margin-top:1px}
+
   .tag.actual{background:#e7eefb;color:#1f5fa6} .tag.variant{background:#eee;color:#6b6b6b}
+
   .q .body{font-size:13px;color:var(--ink)}
+
   .q .en{font-weight:600;color:var(--ink)}
+
   .q .zh{color:var(--ink-2)}
+
   .q .cat{display:inline-block;font-size:10.5px;color:var(--ink-3);background:var(--panel-2);border:1px solid var(--line);padding:1px 6px;border-radius:4px;margin-left:6px}
+
   .q .tip{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
+
   .q .src{font-size:11px;color:#1f5fa6}
 
+
+
   .warn{list-style:none}
+
   .warn li{font-size:12.5px;color:var(--ink-2);padding:3px 0 3px 18px;position:relative}
+
   .warn li::before{content:"⚠";position:absolute;left:0;top:3px;color:var(--accent);font-size:11px}
+
   .srcs{font-size:11.5px;color:var(--ink-3)}
+
   .srcs a{color:#1f5fa6;text-decoration:none} .srcs a:hover{text-decoration:underline}
+
   .pending{background:var(--panel-2);border:1px dashed var(--line-2);border-radius:14px;padding:16px 18px;color:var(--ink-3);font-size:13px}
+
   .pending b{color:var(--ink-2)}
 
+
+
   footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);
+
     font-size:12.5px;color:var(--ink-3);line-height:1.7}
+
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);margin:8px 0 2px}
+
   .legend span{display:inline-flex;align-items:center;gap:6px}
+
   .lg{width:14px;height:14px;border-radius:4px}
+
   .empty{text-align:center;padding:40px 20px;color:var(--ink-3);font-size:14px}
+
   .toolbar2{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+
   .schip{font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;
+
     background:var(--panel);border:1px solid var(--line);color:var(--ink-2);font-family:inherit}
+
   .schip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
   @media(max-width:640px){.cards{grid-template-columns:1fr}.search{margin-left:0}}
 
+
+
   /* 投稿按钮 & 弹窗 */
+
   .ctab{font-size:13px;font-weight:700;padding:8px 16px;border-radius:9px;cursor:pointer;
+
     border:1px solid var(--accent);background:var(--accent);color:#fff;transition:.15s;font-family:inherit;white-space:nowrap}
+
   .ctab:hover{filter:brightness(.94)}
+
   .ctab.ghost{background:var(--panel);color:var(--accent)}
+
   .overlay{position:fixed;inset:0;background:rgba(31,29,26,.45);backdrop-filter:blur(3px);
+
     display:none;align-items:center;justify-content:center;z-index:80;padding:18px}
+
   .overlay.on{display:flex}
+
   .modal{background:var(--panel);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:16px;
+
     box-shadow:var(--shadow);border:1px solid var(--line)}
+
   .modal-h{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line)}
+
   .modal-h h3{font-size:18px;font-weight:700;flex:1}
+
   .modal-h .x{cursor:pointer;font-size:22px;color:var(--ink-3);line-height:1;background:none;border:none}
+
   .modal-b{padding:8px 22px 4px}
+
   .fld{margin:14px 0}
+
   .fld label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+
   .fld .req{color:var(--accent)}
+
   .fld input,.fld select,.fld textarea{width:100%;font-size:14px;font-family:inherit;color:var(--ink);
+
     border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--panel-2);outline:none}
+
   .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent);background:#fff}
+
   .fld textarea{resize:vertical;min-height:84px;line-height:1.55}
+
   .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+
   .hint{font-size:12px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+
   .modal-f{padding:14px 22px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
   .btn-send{font-size:14px;font-weight:700;padding:11px 22px;border-radius:10px;border:none;cursor:pointer;
+
     background:var(--accent);color:#fff;font-family:inherit}
+
   .btn-send:disabled{opacity:.6;cursor:wait}
+
   .btn-can{font-size:14px;font-weight:600;padding:11px 18px;border-radius:10px;cursor:pointer;
+
     background:var(--panel);border:1px solid var(--line);color:var(--ink-2);font-family:inherit}
+
   .status{font-size:13px;flex:1;min-width:140px}
+
   .status.ok{color:#1f8a4c} .status.err{color:#c0392b}
+
   .note{font-size:12px;color:var(--ink-3);padding:0 22px 18px;line-height:1.6}
 
+
+
   /* 卡片内「复制链接」按钮 + 只读聚焦视图 */
+
   .sharebtn{position:absolute;top:12px;right:12px;font-size:11.5px;font-weight:700;cursor:pointer;
+
     border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:7px;
+
     padding:4px 9px;font-family:inherit;transition:.15s;opacity:0}
+
   .card:hover .sharebtn{opacity:1}
+
   .sharebtn:hover{border-color:var(--accent);color:var(--accent)}
+
   .card{position:relative}
+
   .fbar{position:sticky;top:0;z-index:40;display:none;align-items:center;gap:12px;
+
     background:#1f1d1a;color:#fff;padding:11px 18px;font-size:13.5px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+
   .fbar.on{display:flex}
+
   .fbar .back{cursor:pointer;font-weight:700;background:#fff;color:#1f1d1a;border:none;
+
     border-radius:8px;padding:6px 14px;font-family:inherit;font-size:13px}
+
   .fbar .tag{background:rgba(255,255,255,.16);padding:3px 10px;border-radius:100px;font-size:12px}
+
   .fbar .ro{margin-left:auto;font-size:12px;opacity:.8}
+
   body.focus .nav,body.focus .stats,body.focus .toolbar2,body.focus .legend,
+
   body.focus #schoolIndex,body.focus footer{display:none!important}
+
   .card.flash{box-shadow:0 0 0 3px var(--accent);border-color:var(--accent)}
+
   /* 账密门 */
+
   #authOverlay{position:fixed;inset:0;z-index:9999;background:rgba(20,18,16,.93);
+
     display:none;align-items:center;justify-content:center;font-family:inherit;padding:24px;box-sizing:border-box}
+
   #authOverlay .box{background:#fff;color:#1f2329;border-radius:16px;padding:34px 30px;width:100%;max-width:360px;
+
     box-shadow:0 20px 60px rgba(0,0,0,.35)}
+
   #authOverlay h2{margin:0 0 6px;font-size:20px}
+
   #authOverlay .sub{margin:0 0 20px;font-size:13px;color:#666}
+
   #authOverlay label{display:block;font-size:12.5px;color:#555;margin:0 0 6px}
+
   #authOverlay input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d8d4cc;border-radius:9px;
+
     font-size:14px;margin-bottom:14px;font-family:inherit}
+
   #authOverlay button{width:100%;padding:12px;border:none;border-radius:9px;background:#1f1d1a;color:#fff;
+
     font-size:14px;cursor:pointer;font-family:inherit}
+
   #authOverlay .err{display:none;color:#c0392b;font-size:12.5px;margin:-6px 0 12px}
+
   body.auth-locked .wrap,body.auth-locked .fbar{display:none!important}
+
   /* 访客专属链接：锁死单条，禁止返回主看板 */
+
   body.guest .fbar .back{display:none!important}
+
   body.guest .nav,body.guest .stats,body.guest .toolbar2,body.guest .legend,
+
   body.guest #schoolIndex,body.guest footer,body.guest .upd{display:none!important}
+
   /* 访客只读标题（board 重建后只剩这一条） */
+
   .guest-head{padding:6px 2px 16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+
   .guest-head .g-crumb{font-size:12.5px;color:var(--ink-3);letter-spacing:.5px;margin-bottom:8px}
+
   .guest-head .g-title{font-size:20px;font-weight:800;color:var(--ink);margin:0;line-height:1.35}
+
   body.guest .card{max-width:960px}
+
   body.guest .srcblk,body.guest .q .src,body.guest .off-src{display:none!important}   /* 访客视图不显示任何来源信息 */
+
   .srcs .srclocal{color:var(--ink-3);font-size:12px}
+
 </style>
+
 </head>
+
 <body>
+
 <div id="authOverlay">
+
   <div class="box">
+
     <h2>面经看板 · 访问密码</h2>
+
     <p class="sub">访问完整主看板需输入密码；单条面经的专属分享链接无需密码</p>
+
     <label for="authPass">密码</label>
+
     <input id="authPass" type="password" autocomplete="current-password" placeholder="请输入密码">
+
     <div class="err" id="authErr">密码错误</div>
+
     <button id="authBtn">进入看板</button>
+
   </div>
+
 </div>
+
 <div class="wrap">
 
+
+
 <header class="top">
+
   <div class="eyebrow"><span class="dot"></span>Interview Question Board</div>
+
   <h1>留学面试题目看板</h1>
+
   <p class="sub">加拿大 · 新加坡 · 香港 · 澳门 — 本科 / 研究生 分阶段面试真题汇总</p>
+
   <p class="upd" id="upd"></p>
+
 </header>
 
+
+
 <div class="fbar" id="fbar">
+
   <button class="back" id="fback">← 返回完整看板</button>
+
   <span>正在查看单条面经</span>
+
   <span class="tag" id="fbarTag"></span>
+
   <span class="ro">只读视图 · 他人无法编辑</span>
+
 </div>
+
+
 
 <div class="nav">
+
   <div class="row">
+
     <button class="rtab ca" data-r="ca">🇨🇦 加拿大</button>
+
     <button class="rtab sg" data-r="sg">🇸🇬 新加坡</button>
+
     <button class="rtab hk" data-r="hk">🇭🇰 香港</button>
+
     <button class="rtab mo" data-r="mo">🇲🇴 澳门</button>
+
     <button class="rtab on" data-r="all">全部</button>
+
     <div class="search">
+
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+
       <input type="text" id="q" placeholder="搜学校 / 项目 / 专业 / 题型关键词…">
+
     </div>
+
     <button class="ctab" id="openContrib">＋ 我要投稿</button>
+
   </div>
+
   <div class="toolbar2" id="stageFilters"></div>
+
   <div class="srow" id="schoolIndex"></div>
+
 </div>
 
+
+
 <div class="stats" id="stats"></div>
+
 <div class="legend">
+
   <span><span class="lg" style="background:#e7eefb"></span> 原题 ACTUAL — 逐字取自公开来源</span>
+
   <span><span class="lg" style="background:#eee"></span> 变体 VARIANT — 基于公开经验原创改写</span>
+
 </div>
+
+
 
 <div id="board"></div>
 
+
+
 <footer>
+
   <div><b>内容说明：</b>本站题目均来自公开网络来源（院校官网、教育机构解读、公开论坛与博主整理），属申请者回忆或机构整理，<b>非官方题库</b>；标「原题」者尽量保留来源原文，标「变体」者为基于公开经验的备考改写，二者均不构成官方措辞。面试形式以各校官网为准。</div>
+
   <div style="margin-top:8px">最后更新 <span id="foot"></span> · 待采集项目将在补充真实面经后更新，不编造题目。</div>
+
 </footer>
 
+
+
 <!-- 投稿弹窗 -->
+
 <div class="overlay" id="contribOverlay">
+
   <div class="modal" role="dialog" aria-modal="true">
+
     <div class="modal-h">
+
       <h3>＋ 我要投稿面经</h3>
+
       <button class="x" id="closeContrib" aria-label="关闭">×</button>
+
     </div>
+
     <div class="modal-b">
+
       <div class="fgrid">
+
         <div class="fld">
+
           <label>地区 <span class="req">*</span></label>
+
           <select id="c_region">
+
             <option value="加拿大">🇨🇦 加拿大</option>
+
             <option value="新加坡">🇸🇬 新加坡</option>
+
             <option value="香港">🇭🇰 香港</option>
+
           </select>
+
         </div>
+
         <div class="fld">
+
           <label>阶段 <span class="req">*</span></label>
+
           <select id="c_stage">
+
             <option value="本科">本科</option>
+
             <option value="研究生">研究生</option>
+
           </select>
+
         </div>
+
       </div>
+
       <div class="fgrid">
+
         <div class="fld">
+
           <label>学校 <span class="req">*</span></label>
+
           <input id="c_school" placeholder="如 香港大学 / University of Toronto">
+
         </div>
+
         <div class="fld">
+
           <label>项目 / 专业 <span class="req">*</span></label>
+
           <input id="c_prog" placeholder="如 金融学 MFin / Master of Finance">
+
         </div>
+
       </div>
+
       <div class="fld">
+
         <label>面经题目 <span class="req">*</span></label>
+
         <textarea id="c_qs" placeholder="每行一条。可写中英文题目、面试流程、小组 case、追问等。例：&#10;1. 为什么选择本专业？&#10;2. 描述一次团队领导的经历"></textarea>
+
         <div class="hint">真实回忆优先；若记不清原句，请选下方“变体”，我们会在入库时标注。</div>
+
       </div>
+
       <div class="fgrid">
+
         <div class="fld">
+
           <label>题目性质</label>
+
           <select id="c_kind">
+
             <option value="原题">原题（尽量逐字，来自官网/帖子等）</option>
+
             <option value="变体">变体（基于回忆的备考改写）</option>
+
             <option value="不确定">不确定</option>
+
           </select>
+
         </div>
+
         <div class="fld">
+
           <label>年份</label>
+
           <select id="c_year">
+
             <option value="2026">2026 / 27Fall</option>
+
             <option value="2025">2025 / 26Fall</option>
+
             <option value="2024">2024 / 25Fall</option>
+
             <option value="更早">更早（&gt;3年可能不收录）</option>
+
           </select>
+
         </div>
+
       </div>
+
       <div class="fgrid">
+
         <div class="fld">
+
           <label>来源类型</label>
+
           <select id="c_srctype">
+
             <option value="公众号/机构站">公众号 / 留学机构站</option>
+
             <option value="留学论坛">留学论坛（Gter / 一亩三分地 / ChaseDream）</option>
+
             <option value="知乎">知乎</option>
+
             <option value="小红书">小红书</option>
+
             <option value="官网">院校官网</option>
+
             <option value="其他">其他 / 亲身经历</option>
+
           </select>
+
         </div>
+
         <div class="fld">
+
           <label>来源详情 / 链接</label>
+
           <input id="c_src" placeholder="公众号名、帖子链接、博主等（选填）">
+
         </div>
+
       </div>
+
       <div class="fld">
+
         <label>你的称呼 / 联系方式（选填）</label>
+
         <input id="c_contact" placeholder="方便我们核实或致谢，如 微信/邮箱">
+
       </div>
+
     </div>
+
     <div class="modal-f">
+
       <button class="btn-send" id="sendContrib">提交投稿</button>
+
       <button class="btn-can" id="cancelContrib">取消</button>
+
       <span class="status" id="contribStatus"></span>
+
     </div>
+
     <div class="note">点「提交投稿」会调起你的邮件客户端并填好内容，<b>收件人：elainexdf23ca@163.com</b>，请确认后点发送（内容也会自动复制，没弹出邮件窗口时可自行粘贴发送）。投稿由看板管理员审核，核实后合并进看板。本站不收录编造内容，3 年以上且无佐证的一般不收录。</div>
+
   </div>
-</div>
 
 </div>
+
+
+
+</div>
+
+
 
 <script>
+
 /* ============ 数据 ============ */
+
 const DATA = {
   meta:{
     lastUpdated:"2026-12-17（新增香港恒生大学 HSUHK、香港都会大学 HKMU 两校面经；近3年公开来源，按专业分条；只 append 不动已有 pid）",
@@ -1898,75 +2255,6 @@ const DATA = {
                   u:"https://www.chasedream.com/article/R0mww"
                 }
               ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"如果问简历里的经历，提问会细节到什么程度呢？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @逆转牙齿｜关键词[多伦多大学 面经]｜27fall 面试官Caio Barbosa 看他的LinkedIn背景应该不是｜赞1｜采集2026-12-17",
-                  tip:""
-                },
-                {
-                  en:"全程梦话 我不知道该怎么评价我自己 我人生最sb的14分钟",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @predicted 45｜关键词[多伦多大学 面经]｜全程做梦 真的 我都不知道该说什么了 答的真的一坨 我想知道我申engsci如果｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"转眼快一年过去啦，结论是不会，起码多大，Western都不会，各位同学可以放心作答，祝申请顺利",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Zz｜关键词[多伦多大学 面经]｜如题，主包最近在赶多大rotman和eng的早申面试，想问一下友友们在写作的时候｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"项目赶ddl提交申请，昨天收到面试邀请",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @kokkoy｜关键词[多伦多大学 面经]｜项目赶ddl提交申请，昨天收到面试邀请 \t 看到面试官是 Lisha Guo，想｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"想问问这是 一对一面试吗？流程大概是怎样的？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @kokkoy｜关键词[多伦多大学 面经]｜项目赶ddl提交申请，昨天收到面试邀请 \t 看到面试官是 Lisha Guo，想｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @逆转牙齿｜关键词[多伦多大学 面经]｜27fall 面试官Caio Barbosa 看他的LinkedIn背景应该不是｜赞1｜采集2026-12-17",
-                  u:"https://www.xiaohongshu.com/search_result/6b20c9f2000000001203c77b?xsec_token=AB12KN2i_SFjI_CbM2TnhzJDZmWrWjsoRrWjBcEdhQF2c=&xsec_source="
-                },
-                {
-                  t:"小红书 @predicted 45｜关键词[多伦多大学 面经]｜全程做梦 真的 我都不知道该说什么了 答的真的一坨 我想知道我申engsci如果｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b0f818f000000002003516c?xsec_token=ABTHcz45GUfEQMuxhRQWElik-j4AfDVeSK7NklJFSpT_c=&xsec_source="
-                },
-                {
-                  t:"小红书 @Zz｜关键词[多伦多大学 面经]｜如题，主包最近在赶多大rotman和eng的早申面试，想问一下友友们在写作的时候｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/692803a1000000001e034ff4?xsec_token=ABa2RyMgHAdcThxi9BHsfH6X9z2mZXIblgkuv04WCqS4c=&xsec_source="
-                },
-                {
-                  t:"小红书 @kokkoy｜关键词[多伦多大学 面经]｜项目赶ddl提交申请，昨天收到面试邀请 \t 看到面试官是 Lisha Guo，想｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/698b3855000000000d00ac5f?xsec_token=ABvaPJR58Yd4ppzqKAP1z9SS_IFkgFT2gl-60sZLUQQAY=&xsec_source="
-                }
-              ]
             }
           ]
         },
@@ -2394,6 +2682,14 @@ const DATA = {
                   cat:"27Fall·2026-11-30自动收集",
                   tip:"申请人回忆，非官方公布",
                   src:"AcceptMe"
+                },
+                {
+                  en:"UBC Sauder BCom 申请含 VidCruiter 视频面试：3 道预录题、每题 30 秒备答 + 最长 90 秒作答、全程约 6 分钟，3 选 2 提交。",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @奇点与视界｜关键词[UBC 面经]｜模拟面试/UBC Sauder 商科 · 视频面试 ← 返回 分享 英属哥伦｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:["每题仅一次机会，先用练习熟悉 30s/90s 计时","回答要真实、专业、有成熟度，避免照稿念","强答案：真实不背稿、体现理解题目、给出清晰相关例子","本条真题来自历年回忆，文件未逐题标注年份"],
@@ -2417,6 +2713,10 @@ const DATA = {
                 {
                   t:"新东方前途出国《UBC本科录取：从Personal Profile到30秒面试》",
                   u:"https://liuxue.xdf.cn/news/shijiazhuang_8078537.shtml"
+                },
+                {
+                  t:"小红书 @奇点与视界｜关键词[UBC 面经]｜模拟面试/UBC Sauder 商科 · 视频面试 ← 返回 分享 英属哥伦｜赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -2463,6 +2763,22 @@ const DATA = {
                   zh:"若组员不能按时完成任务，你会怎么办？",
                   cat:"情景",
                   tip:"展现解决思路与团队协作，避免指责"
+                },
+                {
+                  en:"What specific area of Electrical and Computer Engineering do you plan to study if you are admitted to our Master of Engineering program?",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @｜关键词[UBC 面经]｜这个是查的往年的！（仅供参考）今年的题应该是一样的吧 1. What speci｜赞4｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"Why are you a good candidate for the UBC ECE MEng program?",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @｜关键词[UBC 面经]｜这个是查的往年的！（仅供参考）今年的题应该是一样的吧 1. What speci｜赞4｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:[
@@ -2477,6 +2793,10 @@ const DATA = {
                 {
                   t:"加拿大 UBC 商科本科面试指南",
                   u:"https://m.jjl.cn/article/1336232.html"
+                },
+                {
+                  t:"小红书 @｜关键词[UBC 面经]｜这个是查的往年的！（仅供参考）今年的题应该是一样的吧 1. What speci｜赞4｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -2677,6 +2997,14 @@ const DATA = {
                   cat:"27Fall·2026-11-30自动收集",
                   tip:"YOLO 原创练习，非 UBC 正式题",
                   src:"YOLO Canada"
+                },
+                {
+                  en:"❓ Why MBAN？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @小雅留学信息差｜关键词[UBC 面经]｜‍ UBC Sauder MBAN商业分析面试形式： 全英文Zoom个人面试｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:[],
@@ -2696,6 +3024,10 @@ const DATA = {
                 {
                   t:"YOLO Canada《2027 UBC MBAN 面试准备与视频申请》",
                   u:"https://www.goyolo.ca/study-guides/ubc-mban-2027-video-essay-live-interview-guide"
+                },
+                {
+                  t:"小红书 @小雅留学信息差｜关键词[UBC 面经]｜‍ UBC Sauder MBAN商业分析面试形式： 全英文Zoom个人面试｜赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -2744,211 +3076,6 @@ const DATA = {
                 {
                   t:"用户提供：留学申请面试真题库_加港新三地_2026-11-09.md（每周自动收集汇总底稿）",
                   u:""
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"UBC Sauder BCom 申请含 VidCruiter 视频面试：3 道预录题、每题 30 秒备答 + 最长 90 秒作答、全程约 6 分钟，3 选 2 提交。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @奇点与视界｜关键词[UBC 面经]｜模拟面试/UBC Sauder 商科 · 视频面试 ← 返回 分享 英属哥伦｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Describe a situation where you had to make a decision with incomplete information.",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @奇点与视界｜关键词[UBC 面经]｜模拟面试/UBC Sauder 商科 · 视频面试 ← 返回 分享 英属哥伦｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Tell me about a time you persuaded others to see things your way.",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @奇点与视界｜关键词[UBC 面经]｜模拟面试/UBC Sauder 商科 · 视频面试 ← 返回 分享 英属哥伦｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Describe a real situation where you failed to meet a commitment. What did you do?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @奇点与视界｜关键词[UBC 面经]｜模拟面试/UBC Sauder 商科 · 视频面试 ← 返回 分享 英属哥伦｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"❓ 有想去的具体公司/行业吗？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小雅留学信息差｜关键词[UBC 面经]｜‍ UBC Sauder MBAN商业分析面试形式： 全英文Zoom个人面试｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"❓ Why MBAN？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小雅留学信息差｜关键词[UBC 面经]｜‍ UBC Sauder MBAN商业分析面试形式： 全英文Zoom个人面试｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"❓ 能为cohort带来什么？想获得什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小雅留学信息差｜关键词[UBC 面经]｜‍ UBC Sauder MBAN商业分析面试形式： 全英文Zoom个人面试｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"What specific area of Electrical and Computer Engineering do you plan to study if you are admitted to our Master of Engineering program?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @｜关键词[UBC 面经]｜这个是查的往年的！（仅供参考）今年的题应该是一样的吧 1. What speci｜赞4｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"What aspects of your background, both academic and professional, have prepared you for this program?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @｜关键词[UBC 面经]｜这个是查的往年的！（仅供参考）今年的题应该是一样的吧 1. What speci｜赞4｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Why are you a good candidate for the UBC ECE MEng program?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @｜关键词[UBC 面经]｜这个是查的往年的！（仅供参考）今年的题应该是一样的吧 1. What speci｜赞4｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Describe a situation where you misjudge someone's intentions. How did you handle the situation?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @困了可以睡觉吗11｜关键词[UBC 面经]｜ubc的三个题目是 1. Describe a situation where ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Describe what qualities you think an effective team member should have. Why?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @困了可以睡觉吗11｜关键词[UBC 面经]｜ubc的三个题目是 1. Describe a situation where ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"How would you design a business that was only open for one day each year?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @困了可以睡觉吗11｜关键词[UBC 面经]｜ubc的三个题目是 1. Describe a situation where ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"这段经历我做了什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @学心理的羚羊｜关键词[UBC 面经]｜在加拿大读本科以来面试过很多校内和校外的岗位 也是很幸运的以零失败率的成绩拿到了｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"遇到过什么困难？学到了什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @学心理的羚羊｜关键词[UBC 面经]｜在加拿大读本科以来面试过很多校内和校外的岗位 也是很幸运的以零失败率的成绩拿到了｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"和这个岗位有什么关系？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @学心理的羚羊｜关键词[UBC 面经]｜在加拿大读本科以来面试过很多校内和校外的岗位 也是很幸运的以零失败率的成绩拿到了｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"这段经历和你申请的岗位有什么关系",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @学心理的羚羊｜关键词[UBC 面经]｜在加拿大读本科以来面试过很多校内和校外的岗位 也是很幸运的以零失败率的成绩拿到了｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"如果你设计的产品被用户误解，你会怎么做？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Savvyuni在麦马｜关键词[UBC 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"讲述一个你失败但学到很多的经历",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Savvyuni在麦马｜关键词[UBC 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"补充申请不是“考试”，而是展示你软实力的机会！",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Savvyuni在麦马｜关键词[UBC 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"成绩是门槛，补充申请才是让你脱颖而出的关键！",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Savvyuni在麦马｜关键词[UBC 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @奇点与视界｜关键词[UBC 面经]｜模拟面试/UBC Sauder 商科 · 视频面试 ← 返回 分享 英属哥伦｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b13adbf000000001201fd34?xsec_token=ABcG-QEyQdAAFEz0Szt1QSug-Cilx3LKm2ZcSnPHkFHJA=&xsec_source="
-                },
-                {
-                  t:"小红书 @小雅留学信息差｜关键词[UBC 面经]｜‍ UBC Sauder MBAN商业分析面试形式： 全英文Zoom个人面试｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6a91433b000000002600011c?xsec_token=AB9u5FEXiRWudNZVT2fl2c0BFarC56BkkMk-879yLlXrU=&xsec_source="
-                },
-                {
-                  t:"小红书 @｜关键词[UBC 面经]｜这个是查的往年的！（仅供参考）今年的题应该是一样的吧 1. What speci｜赞4｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b161dbd000000000901828f?xsec_token=ABqqu_3sKjWMg6jn2ArWfIrRATTyINmQa-kcZjAtFaAH8=&xsec_source="
-                },
-                {
-                  t:"小红书 @困了可以睡觉吗11｜关键词[UBC 面经]｜ubc的三个题目是 1. Describe a situation where ｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b0bf08c000000001601b912?xsec_token=ABB3F9bKsWbfTBR_FO4zrq9ECeGsgGmgPIZWoETc2zxQk=&xsec_source="
-                },
-                {
-                  t:"小红书 @学心理的羚羊｜关键词[UBC 面经]｜在加拿大读本科以来面试过很多校内和校外的岗位 也是很幸运的以零失败率的成绩拿到了｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6a3ccea60000000016027aa6?xsec_token=AB9cASSNOkWhTXcSzcTLJLqmMyL6lBo1nHAzs9h6CHIOk=&xsec_source="
-                },
-                {
-                  t:"小红书 @Savvyuni在麦马｜关键词[UBC 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6acde1f00000000015005978?xsec_token=ABLDtxMKi20_4JTuI8AJvJsOO8hLPrIzYud3zSACCo-QQ=&xsec_source="
                 }
               ]
             }
@@ -3366,6 +3493,14 @@ const DATA = {
                   kind:"actual",
                   src:"用户提供：留学申请面试真题库_加港新三地_2026-11-09.md｜自动收集·年份未标注",
                   tip:""
+                },
+                {
+                  en:"自我介绍提到了时序分析项目用了SARIMA模型所以问了SARIMA是什么、SARIMA和ARIMA的区别、项目用没用过别的模型、（回答没用过）那还可以用什么",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @夹心饼干咪｜关键词[麦吉尔 面经]｜（全网没看到今年ddm单人面的面经于是来攒个人品） 通知的16:15开始 实际上｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:[
@@ -3374,6 +3509,10 @@ const DATA = {
               sources:[
                 {
                   t:"用户提供：留学申请面试真题库_加港新三地_2026-11-09.md（每周自动收集汇总底稿）",
+                  u:""
+                },
+                {
+                  t:"小红书 @夹心饼干咪｜关键词[麦吉尔 面经]｜（全网没看到今年ddm单人面的面经于是来攒个人品） 通知的16:15开始 实际上｜赞赞｜采集2026-12-17｜年份未标注",
                   u:""
                 }
               ]
@@ -3430,191 +3569,6 @@ const DATA = {
                 {
                   t:"立思辰留学·加拿大硕士面试汇总",
                   u:"http://ca.liuxue360.com/news/04564241.html"
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"注意到CV有python、spss、eviews，分别介绍一下具体使用情况",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @-ibuprofen｜关键词[麦吉尔 面经]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"注意到CV这个商赛，介绍一下具体是什么比赛",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @-ibuprofen｜关键词[麦吉尔 面经]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"拿到了哪些offer？介绍结果会在两周左右反馈",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @-ibuprofen｜关键词[麦吉尔 面经]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"ai时代如何适应？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @-ibuprofen｜关键词[麦吉尔 面经]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"以上只是我个人观点哈，有不同意见的uu们可以在评论区指出？或者有校友跟我一样的感受吗",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @娇妹｜关键词[麦吉尔 面经]｜蒙！特！利！尔！真！的！太！冷！了！ \t ❄️我以为多伦多的冬天已经够呛了，结果｜赞27｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"如果你设计的产品被用户误解，你会怎么做？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Savvyuni在麦马｜关键词[麦吉尔 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"讲述一个你失败但学到很多的经历",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Savvyuni在麦马｜关键词[麦吉尔 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"补充申请不是“考试”，而是展示你软实力的机会！",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Savvyuni在麦马｜关键词[麦吉尔 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"成绩是门槛，补充申请才是让你脱颖而出的关键！",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Savvyuni在麦马｜关键词[麦吉尔 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"有人申请麦克马斯特今年的新项目MMAI&A吗",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @六个开心果｜关键词[麦吉尔 面经]｜有人申请麦克马斯特今年的新项目MMAI&A吗 有coop感觉不错 冲了一波 马上｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么上MMAIA 长期目标，项目如何帮助你",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @六个开心果｜关键词[麦吉尔 面经]｜有人申请麦克马斯特今年的新项目MMAI&A吗 有coop感觉不错 冲了一波 马上｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"介绍second major",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Sigri_tttt#｜关键词[麦吉尔 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"已经在Second major里学了相关的课程，为什么还会选择sda",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Sigri_tttt#｜关键词[麦吉尔 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自我介绍提到了时序分析项目用了SARIMA模型所以问了SARIMA是什么、SARIMA和ARIMA的区别、项目用没用过别的模型、（回答没用过）那还可以用什么",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @夹心饼干咪｜关键词[麦吉尔 面经]｜（全网没看到今年ddm单人面的面经于是来攒个人品） 通知的16:15开始 实际上｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"知不知道bdt 为什么选ddm而不是bdt",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @夹心饼干咪｜关键词[麦吉尔 面经]｜（全网没看到今年ddm单人面的面经于是来攒个人品） 通知的16:15开始 实际上｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"除了Why MBAN、职业目标、编程能力，还问了：",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @TODD申研工作室｜关键词[麦吉尔 面经]｜今年我们学生面完UBC MBAN，第一反应就是今年变化很大 \t 之前大多要聊40｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你会如何对社区产生积极影响",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @TODD申研工作室｜关键词[麦吉尔 面经]｜今年我们学生面完UBC MBAN，第一反应就是今年变化很大 \t 之前大多要聊40｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"最后还问了申请过哪些项目、选硕士最看重哪三个因素。像这两题都是不计分的，之后是反问环节。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @TODD申研工作室｜关键词[麦吉尔 面经]｜今年我们学生面完UBC MBAN，第一反应就是今年变化很大 \t 之前大多要聊40｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @-ibuprofen｜关键词[麦吉尔 面经]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b223d5d000000000f02b39d?xsec_token=ABJW-xlZ_5lUi5GkWkv3NL41vS2siUekmyyNmzAZ7txCI=&xsec_source="
-                },
-                {
-                  t:"小红书 @娇妹｜关键词[麦吉尔 面经]｜蒙！特！利！尔！真！的！太！冷！了！ \t ❄️我以为多伦多的冬天已经够呛了，结果｜赞27｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6972a128000000001a037e9a?xsec_token=ABtuTb_3ICMHUyrPdnyhnXpAQFSQF2RlfXTlfba_M3V0A=&xsec_source="
-                },
-                {
-                  t:"小红书 @Savvyuni在麦马｜关键词[麦吉尔 面经]｜申请麦马（McMaster）工程、iBioMed、CS或Tech的27fal｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6acde1f00000000015005978?xsec_token=ABLDtxMKi20_4JTuI8AJvJsOO8hLPrIzYud3zSACCo-QQ=&xsec_source="
-                },
-                {
-                  t:"小红书 @六个开心果｜关键词[麦吉尔 面经]｜有人申请麦克马斯特今年的新项目MMAI&A吗 有coop感觉不错 冲了一波 马上｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/692cacb30000000019024811?xsec_token=ABBYgDk5f4C4bNRCm0FLhJnb_BIbKIioYsLzpObZmlHyY=&xsec_source="
-                },
-                {
-                  t:"小红书 @Sigri_tttt#｜关键词[麦吉尔 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b2100e9000000000d032aea?xsec_token=AB3QHHy0qcuCGz05HATnGwS4o0RWq3_oyzOy972vM--XE=&xsec_source="
-                },
-                {
-                  t:"小红书 @夹心饼干咪｜关键词[麦吉尔 面经]｜（全网没看到今年ddm单人面的面经于是来攒个人品） 通知的16:15开始 实际上｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b2256f00000000013009dc5?xsec_token=ABJW-xlZ_5lUi5GkWkv3NL43x8tAzCHLyIydeuAbf6bKI=&xsec_source="
-                },
-                {
-                  t:"小红书 @TODD申研工作室｜关键词[麦吉尔 面经]｜今年我们学生面完UBC MBAN，第一反应就是今年变化很大 \t 之前大多要聊40｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6aeb77bd0000000016013d11?xsec_token=ABeAz7Cl2Zb5OhezYpbXYKVNw9hwrCOHG00idtaSW8ZQs=&xsec_source="
                 }
               ]
             }
@@ -4691,6 +4645,14 @@ const DATA = {
                   cat:"27Fall·2026-11-23自动收集",
                   tip:"AIF 官方题目转录",
                   src:"Youthfully《Waterloo AIF Examples 2026/2027》"
+                },
+                {
+                  en:"官方唯一公开的计分题：哪段课内或课外的经历，让你决定申请现在选的这个工程专业",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Louise学姐课业辅导（惟学版）｜关键词[滑铁卢 面试]｜ 面试形式 ◾ 所有工程专业（建筑除外）都必须完成线上面试 ◾ 平台是 Ki｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:[
@@ -4719,127 +4681,10 @@ const DATA = {
                 {
                   t:"用户提供：留学申请面试真题库_加港新三地_2026-11-09.md（每周自动收集汇总底稿）",
                   u:""
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"申请后进入个人 applicant portal，里面有专属链接进 Kira，正式录之前能先做练习题熟悉平台",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Louise学姐课业辅导（惟学版）｜关键词[滑铁卢 面试]｜ 面试形式 ◾ 所有工程专业（建筑除外）都必须完成线上面试 ◾ 平台是 Ki｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
                 },
-                {
-                  en:"官方唯一公开的计分题：哪段课内或课外的经历，让你决定申请现在选的这个工程专业",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Louise学姐课业辅导（惟学版）｜关键词[滑铁卢 面试]｜ 面试形式 ◾ 所有工程专业（建筑除外）都必须完成线上面试 ◾ 平台是 Ki｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"他对我的好，永远只有流程。我生病，他说请交 VIF；我难过，他说有 counselling，预约排到下下周；我投了五十份简历，他一封封回我 Thank you for your interest。他说会帮我找工作，其实是让我在 WaterlooWorks 上排名、面试、被拒、再排名，像在练习怎么被拒绝。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ifureadurbot｜关键词[滑铁卢 面试]｜滑铁卢大学就像我老公。 别人都觉得我嫁得特别好。Co-op 全球最大，Engin｜赞31｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"想请教参加过CSC加拿大合作项目的朋友，尤其是“先申请奖学金资格、再申请外方录取”这一类项目",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ash｜关键词[滑铁卢 面试]｜想请教参加过CSC加拿大合作项目的朋友，尤其是“先申请奖学金资格、再申请外方录取｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"这种情况下，你当时是否照常参加面试，如何说明外方申请状态？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ash｜关键词[滑铁卢 面试]｜想请教参加过CSC加拿大合作项目的朋友，尤其是“先申请奖学金资格、再申请外方录取｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"同类合作项目是否有获准调整院校的实际案例？是在什么阶段、通过什么渠道办理的？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ash｜关键词[滑铁卢 面试]｜想请教参加过CSC加拿大合作项目的朋友，尤其是“先申请奖学金资格、再申请外方录取｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"注意到CV有python、spss、eviews，分别介绍一下具体使用情况",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @-ibuprofen｜关键词[滑铁卢 面试]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"注意到CV这个商赛，介绍一下具体是什么比赛",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @-ibuprofen｜关键词[滑铁卢 面试]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"拿到了哪些offer？介绍结果会在两周左右反馈",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @-ibuprofen｜关键词[滑铁卢 面试]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"ai时代如何适应？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @-ibuprofen｜关键词[滑铁卢 面试]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"驻波面试抽的第一道题那个题目在特别下面我第一眼没找到 等我找到的时候已经只剩下三十秒左右的时间了。。。。。。。。。。特别短我以为是他妈介绍。前面一堆介绍时间分配的都比那个题目长。。。。。那个题目就一行。 而且介绍题目全混一块写了然后又没有标粗什么的。。。。。。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @LAB｜关键词[滑铁卢 面试]｜如题。 驻波面试抽的第一道题那个题目在特别下面我第一眼没找到 等我找到的时候已经｜赞22｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
                 {
                   t:"小红书 @Louise学姐课业辅导（惟学版）｜关键词[滑铁卢 面试]｜ 面试形式 ◾ 所有工程专业（建筑除外）都必须完成线上面试 ◾ 平台是 Ki｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1656eb0000000009017736?xsec_token=ABqqu_3sKjWMg6jn2ArWfIrT1WTvdvF819ndUDmBXLqAw=&xsec_source="
-                },
-                {
-                  t:"小红书 @Ifureadurbot｜关键词[滑铁卢 面试]｜滑铁卢大学就像我老公。 别人都觉得我嫁得特别好。Co-op 全球最大，Engin｜赞31｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1ce6f30000000004037800?xsec_token=ABCIcXBLBEEMQCSWTloN4VAOzZXLMegxcmKBlLC7gOP4Q=&xsec_source="
-                },
-                {
-                  t:"小红书 @Ash｜关键词[滑铁卢 面试]｜想请教参加过CSC加拿大合作项目的朋友，尤其是“先申请奖学金资格、再申请外方录取｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b12b103000000000b03ad19?xsec_token=ABi2CbhrUYi8u2rRxh3zyFSSeq0PSopMNxBAr3azgNmjU=&xsec_source="
-                },
-                {
-                  t:"小红书 @-ibuprofen｜关键词[滑铁卢 面试]｜攒人品 KIM（长发年轻女生，微singlish，感觉主要从motivation｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b223d5d000000000f02b39d?xsec_token=ABJW-xlZ_5lUi5GkWkv3NL41vS2siUekmyyNmzAZ7txCI=&xsec_source="
-                },
-                {
-                  t:"小红书 @LAB｜关键词[滑铁卢 面试]｜如题。 驻波面试抽的第一道题那个题目在特别下面我第一眼没找到 等我找到的时候已经｜赞22｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b0a95ee000000002a01f455?xsec_token=ABmW8MaVSvmcIXH3C0YvkxkKhFq_3ChmHOczmzcpvkvB0=&xsec_source="
+                  u:""
                 }
               ]
             }
@@ -6635,6 +6480,22 @@ const DATA = {
                   kind:"actual",
                   src:"用户提供：留学申请面试真题库_加港新三地_2026-11-09.md｜自动收集·年份未标注",
                   tip:""
+                },
+                {
+                  en:"你能设想一个场景吗：你完成了所有的分析，得到了非常有力的结果，但实际上你的发现与临床医生期望看到的有所不同。如果是这种情况，你会怎么做？你会如何向他们传达你的结果？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"我们处理的是患者数据，这类数据有时非常敏感。你认为数据统计学家需要怎么做来保护隐私，并更负责任地使用健康数据？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:[
@@ -6643,6 +6504,10 @@ const DATA = {
               sources:[
                 {
                   t:"用户提供：留学申请面试真题库_加港新三地_2026-11-09.md（每周自动收集汇总底稿）",
+                  u:""
+                },
+                {
+                  t:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
                   u:""
                 }
               ]
@@ -6668,6 +6533,10 @@ const DATA = {
                 {
                   t:"夜雨聆风《新国立商学院27fall 视频面试模拟题参考》",
                   u:"https://www.yeyulingfeng.com/a/1383351.html"
+                },
+                {
+                  t:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ],
               questions:[
@@ -6686,6 +6555,38 @@ const DATA = {
                   cat:"27Fall·2026-11-23自动收集",
                   tip:"模拟题参考",
                   src:"夜雨聆风"
+                },
+                {
+                  en:"你有使用过任何数据分析软件（如R、Python或其他）的经验吗？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"关于人工智能、GPT或大语言模型。你认为在AI时代，统计学家或典型的数据科学家的角色是什么？你认为他们将如何随着时间发展和提升？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"你能否选择一个在学习或实习期间学到的统计或数学概念，并解释你如何在实际中应用了它？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"你平时使用什么方法来处理缺失值？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ]
             },
@@ -6741,327 +6642,6 @@ const DATA = {
                 {
                   t:"新东方·NUS BA 27Fall 复盘",
                   u:"https://liuxue.xdf.cn/blog/blog_8060560.shtml"
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"一开始是30s自我介绍，检测摄像头和麦克风，有三次机会。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @夏屿｜关键词[NUS 面经]｜一开始是30s自我介绍，检测摄像头和麦克风，有三次机会。 之后在进入回答问题的页｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"问题一是trade life with a celebrity, who and why",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @夏屿｜关键词[NUS 面经]｜一开始是30s自我介绍，检测摄像头和麦克风，有三次机会。 之后在进入回答问题的页｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"第二个问题如果不考虑钱和时间 你想develop what hobby",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @kkkkk｜关键词[NUS 面经]｜首先进去测试摄像头和麦克风 一定要Chrome或者edge打开 测试有三次机会 ｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你希望在项目结束时收获什么？这将如何帮助你未来的职业规划和目标？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你有使用过任何数据分析软件（如R、Python或其他）的经验吗？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"关于人工智能、GPT或大语言模型。你认为在AI时代，统计学家或典型的数据科学家的角色是什么？你认为他们将如何随着时间发展和提升？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你能否选择一个在学习或实习期间学到的统计或数学概念，并解释你如何在实际中应用了它？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你平时使用什么方法来处理缺失值？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"请慢慢来，花大约一到两分钟阅读问题并查看图表。然后请向我们说明，你认为这些图表告诉了我们什么？你可以从中得出什么结论？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你能设想一个场景吗：你完成了所有的分析，得到了非常有力的结果，但实际上你的发现与临床医生期望看到的有所不同。如果是这种情况，你会怎么做？你会如何向他们传达你的结果？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"我们处理的是患者数据，这类数据有时非常敏感。你认为数据统计学家需要怎么做来保护隐私，并更负责任地使用健康数据？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"在你的实习或大学项目中，你可能与来自不同背景的人共事。你遇到过什么挑战吗？在与他们合作时，你是如何处理的？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"用一种颜色形容你自己，为什么",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你是 messy 还是 organized 的人？凭这一点评判一个人公平吗",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你是如何学习一项新技能的",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你觉得榜样有什么作用？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你更喜欢自己工作还是团队合作，why？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你如何激励团队成员",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你有一只大象，既不能扔了也不能卖了，你会怎么做",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"如何定义反馈的价值",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"当你缺少动力时会怎么办",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"有人与你持反对意见你会怎么做",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你最想学哪一门乐器/语言/兴趣爱好？why",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"如果规则并不公平，人们也必须遵守吗？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q1:机器人能为你做什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @艾嗯艾复批｜关键词[NUS 面经]｜首先是30s自我介绍，然后就开始了答题了 Q1:机器人能为你做什么？ Q2:你在｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q2:你在50岁之前想干什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @艾嗯艾复批｜关键词[NUS 面经]｜首先是30s自我介绍，然后就开始了答题了 Q1:机器人能为你做什么？ Q2:你在｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"老师介绍本场面试大致内容",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @凉粉拌小鱼｜关键词[NUS 面经]｜一共5位面试者，2位老师（一位主持与提问，另一位旁听） \t 流程大概是： ·老师｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"- 大致介绍一下自己+如果让你做一个关于自己的mini exhibition，选三个物件来展示自己，你会选什么。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @凉粉拌小鱼｜关键词[NUS 面经]｜一共5位面试者，2位老师（一位主持与提问，另一位旁听） \t 流程大概是： ·老师｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"- 在你的国家如何做到文化上的inclusion和diversity",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @凉粉拌小鱼｜关键词[NUS 面经]｜一共5位面试者，2位老师（一位主持与提问，另一位旁听） \t 流程大概是： ·老师｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q1：为什么对这个项目感兴趣？Why SIDT",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @王但是｜关键词[NUS 面经]｜非常经典的题库，没有任何偏题怪题。此外提供别的收集到的题库。 1min Q1：为｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q2：What relevant professional experiences can add value to your study and classmates",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @王但是｜关键词[NUS 面经]｜非常经典的题库，没有任何偏题怪题。此外提供别的收集到的题库。 1min Q1：为｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q3：（小组合作类）举例介绍一段艰难的小组合作经历，担任的角色，说明遇到的一个困难并怎么解决。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @王但是｜关键词[NUS 面经]｜非常经典的题库，没有任何偏题怪题。此外提供别的收集到的题库。 1min Q1：为｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q5:  研究两家拥有不同技术的初创公司。一家公司最近被炒得沸沸扬扬（赚钱了），有几家风险投资机构对其感兴趣；另一家公司虽然没有被炒得那么热还还没赚钱），但有一位经验丰富初创企业风险投资建设者在幕后操盘，他在建立有影响力的公司方面有看良好的记录。你会如何向投资者推荐一家公司而不是另一家，为什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @王但是｜关键词[NUS 面经]｜非常经典的题库，没有任何偏题怪题。此外提供别的收集到的题库。 1min Q1：为｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q6：这个项目竞争很激烈，介绍自身优势说明我们为什么选择你。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @王但是｜关键词[NUS 面经]｜非常经典的题库，没有任何偏题怪题。此外提供别的收集到的题库。 1min Q1：为｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @夏屿｜关键词[NUS 面经]｜一开始是30s自我介绍，检测摄像头和麦克风，有三次机会。 之后在进入回答问题的页｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6af94cb9000000002b003728?xsec_token=ABNoSWlPz9XY8j2_Nht7RoAIF_PwsUv9vJhAA9YTUxd5M=&xsec_source="
-                },
-                {
-                  t:"小红书 @kkkkk｜关键词[NUS 面经]｜首先进去测试摄像头和麦克风 一定要Chrome或者edge打开 测试有三次机会 ｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ae484700000000018025d91?xsec_token=ABQraRTmcGOtNaVtbAdd_SxiudUc_FliafVxt8Ia_xkhA=&xsec_source="
-                },
-                {
-                  t:"小红书 @板烧鸡腿堡｜关键词[NUS 面经]｜1. 请介绍一下你的教育背景和经历。你本科期间都做了什么？你申请我们项目的动机是｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b07d792000000002c00c88f?xsec_token=ABKsCpsaqBG6WbYZbNoVJEW_Du0b6HQIBnCYMun9PtV9Y=&xsec_source="
-                },
-                {
-                  t:"小红书 @脑子落雨、｜关键词[NUS 面经]｜1.用一种颜色形容你自己，为什么 2. 你是 messy 还是 organize｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ae5adf90000000025018cc1?xsec_token=ABk2XixuTV7C20pGlU_dHXNyPu-Aek4jiqoYbmfqcXysM=&xsec_source="
-                },
-                {
-                  t:"小红书 @艾嗯艾复批｜关键词[NUS 面经]｜首先是30s自我介绍，然后就开始了答题了 Q1:机器人能为你做什么？ Q2:你在｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ae7de91000000001601adc4?xsec_token=ABDtfUWjYgwXyA71FwjKLRjPz49dIDZRIj17MmwGww-Hs=&xsec_source="
-                },
-                {
-                  t:"小红书 @凉粉拌小鱼｜关键词[NUS 面经]｜一共5位面试者，2位老师（一位主持与提问，另一位旁听） \t 流程大概是： ·老师｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b224545000000002903c8cf?xsec_token=ABJW-xlZ_5lUi5GkWkv3NL45ECOzauKpwLRweZKRAJzQU=&xsec_source="
-                },
-                {
-                  t:"小红书 @王但是｜关键词[NUS 面经]｜非常经典的题库，没有任何偏题怪题。此外提供别的收集到的题库。 1min Q1：为｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b0bd14d0000000018039890?xsec_token=ABB3F9bKsWbfTBR_FO4zrq9GmJ0Q9S9ApqMMmA_C1m_X0=&xsec_source="
                 }
               ]
             }
@@ -7564,6 +7144,10 @@ const DATA = {
                 {
                   t:"新东方前途出国《双非均分86录取NTU商学院硕士：27Fall复盘》",
                   u:"https://liuxue.xdf.cn/blog/blog_8077641.shtml"
+                },
+                {
+                  t:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ],
               questions:[
@@ -7614,59 +7198,9 @@ const DATA = {
                   cat:"27Fall·2026-11-30自动收集",
                   tip:"公开来源整理，非官方题库",
                   src:"新东方 27Fall 案例"
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"NTU RSIS学院申请的是ipe",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Gloria Gao｜关键词[NTU 面经]｜NTU RSIS学院申请的是ipe 10.26面试，tl请移步主页 Q1:Why｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"26面试，tl请移步主页",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Gloria Gao｜关键词[NTU 面经]｜NTU RSIS学院申请的是ipe 10.26面试，tl请移步主页 Q1:Why｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q2:What might happen if japan or South Korea developed nuclear weapons?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Gloria Gao｜关键词[NTU 面经]｜NTU RSIS学院申请的是ipe 10.26面试，tl请移步主页 Q1:Why｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"第一个问题是why ntu mms",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @歪子进步中_｜关键词[NTU 面经]｜27fall ntu的msc mkt下offer了！ 10.27递交材料并完成网｜赞赞｜采集2026-12-17",
-                  tip:""
                 },
                 {
                   en:"为什么NTU？（金融地位+就业资源GSCDO+了解到的就读体验+课程匹配度）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"是否申请其他地区的院校？为何选择NTU而非这些院校？",
                   zh:"",
                   cat:"面经",
                   kind:"actual",
@@ -7680,193 +7214,6 @@ const DATA = {
                   kind:"actual",
                   src:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
                   tip:""
-                },
-                {
-                  en:"学习风格是什么样的？喜欢主动还是被动？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"遇到cross-cultural conflict怎么办？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"高考后Fin是第一志愿吗？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"本科为什么选这个专业？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"相比其他Offer你会选择哪个？为什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么选择NTU TIP？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"介绍一下你的创业点子",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你的商业模式是什么？如何盈利？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你认为创业者需要具备什么品质？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"如果从在场的申请者中选择一位创业伙伴，你会选谁？为什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"️没有创业经历怎么办？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"比如你想做一个留学生租房平台，那就不能只说现在留学生租房很困难，还要考虑为什么用户愿意使用你的平台，以及你和现有租房平台有什么区别。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"️群面需要注意什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"介绍一下你的hometown",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ms.Rainbow（等跨年版）｜关键词[NTU 面经]｜总共十分钟，两位面试官（面试官迟到了10分钟这导致我后面cuhk的也迟到了www｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你怎么去学校？高铁通勤费多少",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ms.Rainbow（等跨年版）｜关键词[NTU 面经]｜总共十分钟，两位面试官（面试官迟到了10分钟这导致我后面cuhk的也迟到了www｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"研究生为什么继续选acct",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ms.Rainbow（等跨年版）｜关键词[NTU 面经]｜总共十分钟，两位面试官（面试官迟到了10分钟这导致我后面cuhk的也迟到了www｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"（两句话说清楚该差异在审计中如何解决）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ms.Rainbow（等跨年版）｜关键词[NTU 面经]｜总共十分钟，两位面试官（面试官迟到了10分钟这导致我后面cuhk的也迟到了www｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么审计师在会计行业很重要，承担什么角色？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ms.Rainbow（等跨年版）｜关键词[NTU 面经]｜总共十分钟，两位面试官（面试官迟到了10分钟这导致我后面cuhk的也迟到了www｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"然后还问我是不是照着AI读的，我的天呐我要是作弊了能答得那么牛头不对马嘴吗啊啊啊好想哭怎么这样吧……这十分钟比一辈子还漫长。。而且我的愚蠢已经把考官都逗笑了感觉要寄了呃啊。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ms.Rainbow（等跨年版）｜关键词[NTU 面经]｜总共十分钟，两位面试官（面试官迟到了10分钟这导致我后面cuhk的也迟到了www｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自我介绍➕为什么是bbb？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @邪恶的仙人掌｜关键词[NTU 面经]｜主包tl 12.3收到面邀-12.9面试 \t 面试形式：2教授2考生 面试时长：｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @Gloria Gao｜关键词[NTU 面经]｜NTU RSIS学院申请的是ipe 10.26面试，tl请移步主页 Q1:Why｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b083f11000000001b01f36a?xsec_token=ABUBqqdK5rnLqiYUGsXBqt8Y094f5ClpK0STxIf8L98xQ=&xsec_source="
-                },
-                {
-                  t:"小红书 @歪子进步中_｜关键词[NTU 面经]｜27fall ntu的msc mkt下offer了！ 10.27递交材料并完成网｜赞赞｜采集2026-12-17",
-                  u:"https://www.xiaohongshu.com/search_result/6b0824c9000000002903c0ba?xsec_token=ABUBqqdK5rnLqiYUGsXBqt8XiYi1Z4f_ELDjHTt_wB58A=&xsec_source="
-                },
-                {
-                  t:"小红书 @喵薄荷学姐Meow Mint｜关键词[NTU 面经]｜今天薄荷喵学姐邀请了去年收到NTU Fin专业offer的学姐，请她来分享自己的｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6adea295000000001a0314bb?xsec_token=ABSykdX399Kfq2RItCqX5H7UtLWFpMZ5qxw1m1CQ8CYcQ=&xsec_source="
-                },
-                {
-                  t:"小红书 @小李留学站｜关键词[NTU 面经]｜学员收到了南洋理工大学创业与创新硕士（MSc TIP）的面试邀请，不过因为已经拿｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1fd953000000000d0042bc?xsec_token=ABjjZnbQbc-x62iWuCockW-akW2Xpt166DIb5azQSy86o=&xsec_source="
-                },
-                {
-                  t:"小红书 @Ms.Rainbow（等跨年版）｜关键词[NTU 面经]｜总共十分钟，两位面试官（面试官迟到了10分钟这导致我后面cuhk的也迟到了www｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1ba69f000000000b007cb9?xsec_token=ABuQERpvr7nTfsOoeuoTI3ZiIZtK0-0XrWLA0pLWA7M2Y=&xsec_source="
-                },
-                {
-                  t:"小红书 @邪恶的仙人掌｜关键词[NTU 面经]｜主包tl 12.3收到面邀-12.9面试 \t 面试形式：2教授2考生 面试时长：｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b21ecc70000000013009aee?xsec_token=AB3QHHy0qcuCGz05HATnGwS2aBo2h0RS4zNKadfm75ags=&xsec_source="
                 }
               ]
             }
@@ -8819,6 +8166,22 @@ const DATA = {
                   cat:"27Fall·2026-11-23自动收集",
                   tip:"官方口径+公开面经收敛",
                   src:"新东方前途出国《27Fall 港大商学院面试在考什么》"
+                },
+                {
+                  en:"介绍second major",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Sigri_tttt#｜关键词[香港大学 金融 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"已经在Second major里学了相关的课程，为什么还会选择sda",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Sigri_tttt#｜关键词[香港大学 金融 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:["商科偏爱现实场景分析题，紧盯市场热点（ESG、数字货币、AI+金融）","面试前研读官网教授研究方向，引用具体论文/课程可加分","面试前研读课文，引用具体论文/课程可加分"],
@@ -8833,6 +8196,10 @@ const DATA = {
                 },
                 {
                   t:"用户提供：留学申请面试真题库_加港新三地_2026-11-09.md（每周自动收集汇总底稿）",
+                  u:""
+                },
+                {
+                  t:"小红书 @Sigri_tttt#｜关键词[香港大学 金融 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
                   u:""
                 }
               ]
@@ -8906,6 +8273,102 @@ const DATA = {
                   zh:"你的职业规划如何结合香港的金融中心地位？",
                   cat:"规划",
                   src:"新东方/新航道 港大硕士面经"
+                },
+                {
+                  en:"How cross-board collaboration enhance the financial innovation",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @煮啵在浸会｜关键词[香港大学 金融 面经]｜面经 30min How cross-board collaboration e｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"很多领导者会去查看社交媒体上人们的信用评级，你认为这是公平的吗（这个不太确定，有点记不到了）",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @煮啵在浸会｜关键词[香港大学 金融 面经]｜面经 30min How cross-board collaboration e｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"why programme",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @阿歪叽｜关键词[香港大学 金融 面经]｜昨天面试今天推研^ ^ 面经分享 1️⃣why programme 2️⃣实习经｜赞1｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"开头问我今天怎么样 我说fine 但现在有点nervous 还安慰我不要紧张哈哈哈哈哈",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @阿歪叽｜关键词[香港大学 金融 面经]｜昨天面试今天推研^ ^ 面经分享 1️⃣why programme 2️⃣实习经｜赞1｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"怎么看待ai和我原专业的关系",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @浪子｜关键词[香港大学 金融 面经]｜面试官是1位美国男教授和1位亚洲女教授 整体时常大概15min 氛围非常轻松完全｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"常规题目：自我介绍，为什么录你，你的领导风格是什么，自我性格评价。",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"针对个人：为什么离开 7 年的公司？为什么选择 CUHK 的硕士？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"3 月中面试邀请",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"讲一下最近的项目里面，你做了什么确保产品成功本土化？（楼主是创业小公司做快消小项目的）",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"如何看待网红经济，觉得是一时风潮，还是 works in long run?",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"如何定义自己是 life lover?",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"自我介绍2min",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @｜关键词[香港大学 金融 面经]｜#港硕 #polyu #金融 #面经 二编11.3：面试问题 自我介绍2min ｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:["金融与金融科技共用题库：2 行为 + 1 市场讨论","视频 1.5min 内讲清逻辑与自信，忌同质化回答","跨专业申请者需突出金融实习/研究经历"],
@@ -8913,6 +8376,26 @@ const DATA = {
                 {
                   t:"优优留学 港大金融26fall视频面",
                   u:"http://mp.weixin.qq.com/s?__biz=MzkyNjM5MTI3MA==&mid=2247558884"
+                },
+                {
+                  t:"小红书 @煮啵在浸会｜关键词[香港大学 金融 面经]｜面经 30min How cross-board collaboration e｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @阿歪叽｜关键词[香港大学 金融 面经]｜昨天面试今天推研^ ^ 面经分享 1️⃣why programme 2️⃣实习经｜赞1｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @浪子｜关键词[香港大学 金融 面经]｜面试官是1位美国男教授和1位亚洲女教授 整体时常大概15min 氛围非常轻松完全｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @｜关键词[香港大学 金融 面经]｜#港硕 #polyu #金融 #面经 二编11.3：面试问题 自我介绍2min ｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -10267,155 +9750,6 @@ const DATA = {
                   u:"https://mp.weixin.qq.com/s?__biz=MzU2NTc0MzQ2Mw==&mid=2247607587&idx=2&sn=e77f1dcb2116fc9081fa80ebe9822216"
                 }
               ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"介绍second major",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Sigri_tttt#｜关键词[香港大学 金融 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"已经在Second major里学了相关的课程，为什么还会选择sda",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Sigri_tttt#｜关键词[香港大学 金融 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"How cross-board collaboration enhance the financial innovation",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @煮啵在浸会｜关键词[香港大学 金融 面经]｜面经 30min How cross-board collaboration e｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"很多领导者会去查看社交媒体上人们的信用评级，你认为这是公平的吗（这个不太确定，有点记不到了）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @煮啵在浸会｜关键词[香港大学 金融 面经]｜面经 30min How cross-board collaboration e｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"why programme",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @阿歪叽｜关键词[香港大学 金融 面经]｜昨天面试今天推研^ ^ 面经分享 1️⃣why programme 2️⃣实习经｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"开头问我今天怎么样 我说fine 但现在有点nervous 还安慰我不要紧张哈哈哈哈哈",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @阿歪叽｜关键词[香港大学 金融 面经]｜昨天面试今天推研^ ^ 面经分享 1️⃣why programme 2️⃣实习经｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"怎么看待ai和我原专业的关系",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @浪子｜关键词[香港大学 金融 面经]｜面试官是1位美国男教授和1位亚洲女教授 整体时常大概15min 氛围非常轻松完全｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"常规题目：自我介绍，为什么录你，你的领导风格是什么，自我性格评价。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"针对个人：为什么离开 7 年的公司？为什么选择 CUHK 的硕士？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"3 月中面试邀请",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"讲一下最近的项目里面，你做了什么确保产品成功本土化？（楼主是创业小公司做快消小项目的）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"如何看待网红经济，觉得是一时风潮，还是 works in long run?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"如何定义自己是 life lover?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自我介绍2min",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @｜关键词[香港大学 金融 面经]｜#港硕 #polyu #金融 #面经 二编11.3：面试问题 自我介绍2min ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @Sigri_tttt#｜关键词[香港大学 金融 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b2100e9000000000d032aea?xsec_token=AB3QHHy0qcuCGz05HATnGwS4o0RWq3_oyzOy972vM--XE=&xsec_source="
-                },
-                {
-                  t:"小红书 @煮啵在浸会｜关键词[香港大学 金融 面经]｜面经 30min How cross-board collaboration e｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ad9bc03000000000d00bb0f?xsec_token=AB_7NbdREKVLhWkLqCcDFmXmue0REB5rLTmtsZse1-JI4=&xsec_source="
-                },
-                {
-                  t:"小红书 @阿歪叽｜关键词[香港大学 金融 面经]｜昨天面试今天推研^ ^ 面经分享 1️⃣why programme 2️⃣实习经｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b225f460000000013007d4a?xsec_token=ABJW-xlZ_5lUi5GkWkv3NL49dPV9r-hMII2Qe3oS24GKs=&xsec_source="
-                },
-                {
-                  t:"小红书 @浪子｜关键词[香港大学 金融 面经]｜面试官是1位美国男教授和1位亚洲女教授 整体时常大概15min 氛围非常轻松完全｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b02cd4c0000000016019475?xsec_token=ABnIGmGx229QCJlv_hYiLgExy-jORtQlQlm0LijrvnAAE=&xsec_source="
-                },
-                {
-                  t:"小红书 @ChaseDream｜关键词[香港大学 金融 面经]｜HKU MBA 面经 1.面试情况全英文，20 分钟，zoom 常规题目：自我介｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/65a78bf3000000002b0104da?xsec_token=ABRhiNNe0-I27-ZOA6I_38H7NHyPLq_o58syP_2JUB4IY=&xsec_source="
-                },
-                {
-                  t:"小红书 @｜关键词[香港大学 金融 面经]｜#港硕 #polyu #金融 #面经 二编11.3：面试问题 自我介绍2min ｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ae055520000000015014a50?xsec_token=ABdo-M-t7j6qQ-fWoZok-PkgZWJ808YDMQefQQhHQFkoU=&xsec_source="
-                }
-              ]
             }
           ]
         },
@@ -10874,6 +10208,118 @@ const DATA = {
                   zh:"群面 case：超市夜间渐进打折（如钱大妈模式）的利弊？",
                   cat:"小组case",
                   src:"公众号 港中文会计面经 2026.8"
+                },
+                {
+                  en:"在AI时代，你觉得会计最应该掌握的技能是什么？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Nova｜关键词[香港中文大学 会计 面经]｜昨天下午4点多收到的邮件，今天下午的面试单面变群面……本人其实都没咋准备哈哈哈，｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"追问：你为什么会觉得AI工作过程中可能会出现错误？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Nova｜关键词[香港中文大学 会计 面经]｜昨天下午4点多收到的邮件，今天下午的面试单面变群面……本人其实都没咋准备哈哈哈，｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"官网原句：可先提交申请，后补语言成绩",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @学迹传承的留学服务｜关键词[香港中文大学 会计 面经]｜香港中文大学（深圳）2027年秋季入学会计理学硕士，第七场面试安排已公布。 \t ｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"申请材料对应项：语言成绩证明（托福或雅思或GMAT）",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @学迹传承的留学服务｜关键词[香港中文大学 会计 面经]｜香港中文大学（深圳）2027年秋季入学会计理学硕士，第七场面试安排已公布。 \t ｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"没让我自我介绍，就是看了一下我的meeting name和id不一样（因为进正式的时候我忘记改名了）我说我在香港三年了，这是我的香港名字，我想让我自己看起来像个香港人",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Miss.General｜关键词[香港中文大学 会计 面经]｜因为在整理信息，所以依旧顺便分享一下： —————— 港中文 MACC 我最近关｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"香港中文大学硕士申请中：",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @留学择校随手记｜关键词[香港中文大学 会计 面经]｜香港中文大学硕士申请中： 面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院、社科学院、文学院等核心院系，金融、会计、全球传播、经济学、翻译等专业的入围申请者，基本都会收到面试邀请。",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @留学择校随手记｜关键词[香港中文大学 会计 面经]｜香港中文大学硕士申请中： 面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"考核围绕个人履历、申请动机、专业素养与行业热点展开，部分专业融入前沿行业议题提问，面试表现直接影响最终录取结果与奖学金评定。",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @留学择校随手记｜关键词[香港中文大学 会计 面经]｜香港中文大学硕士申请中： 面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"你的学校是什么类型的老师的背景是什么",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @芙橙橙｜关键词[香港中文大学 会计 面经]｜今天下午四点发的面邀 这周四就要面试了啊啊完全没有反应时间感觉..！有没有面过的｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"why pacc",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @芙橙橙｜关键词[香港中文大学 会计 面经]｜今天下午四点发的面邀 这周四就要面试了啊啊完全没有反应时间感觉..！有没有面过的｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"为什么有的ceo会对公司造成很大影响有的不会",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @芙橙橙｜关键词[香港中文大学 会计 面经]｜今天下午四点发的面邀 这周四就要面试了啊啊完全没有反应时间感觉..！有没有面过的｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"why this programme",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @momo｜关键词[香港中文大学 会计 面经]｜语速不算快，正常语速 要上传passport和cv 1. why this pr｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"遇到不熟悉的领域你怎么解决",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @momo｜关键词[香港中文大学 会计 面经]｜语速不算快，正常语速 要上传passport和cv 1. why this pr｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"怎么运用你学的accounting knowledge去avoid risk",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @momo｜关键词[香港中文大学 会计 面经]｜语速不算快，正常语速 要上传passport和cv 1. why this pr｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:["群面约 4 人一组，先个面深挖简历，务必熟记文书/实习细节","小组 case 无标准答案，围绕专业展开（成本/品牌/浪费）即可","可坦诚说不知道，忌不懂装懂"],
@@ -10881,6 +10327,30 @@ const DATA = {
                 {
                   t:"公众号 港中文会计面经",
                   u:"http://mp.weixin.qq.com/s?__biz=MzY5NTIxOTY2Nw==&mid=2247484278"
+                },
+                {
+                  t:"小红书 @Nova｜关键词[香港中文大学 会计 面经]｜昨天下午4点多收到的邮件，今天下午的面试单面变群面……本人其实都没咋准备哈哈哈，｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @学迹传承的留学服务｜关键词[香港中文大学 会计 面经]｜香港中文大学（深圳）2027年秋季入学会计理学硕士，第七场面试安排已公布。 \t ｜赞｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @Miss.General｜关键词[香港中文大学 会计 面经]｜因为在整理信息，所以依旧顺便分享一下： —————— 港中文 MACC 我最近关｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @留学择校随手记｜关键词[香港中文大学 会计 面经]｜香港中文大学硕士申请中： 面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @芙橙橙｜关键词[香港中文大学 会计 面经]｜今天下午四点发的面邀 这周四就要面试了啊啊完全没有反应时间感觉..！有没有面过的｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
+                },
+                {
+                  t:"小红书 @momo｜关键词[香港中文大学 会计 面经]｜语速不算快，正常语速 要上传passport和cv 1. why this pr｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -11382,6 +10852,14 @@ const DATA = {
                   zh:"全球利率变化、ESG 投资、金融科技（数字支付/区块链/智能投顾）、国际贸易与地缘经济对金融市场的影响。",
                   cat:"行业热点",
                   src:"金矢留学 2026-11-09"
+                },
+                {
+                  en:"他说哪那你concentration是finance那你为什么不申请finance的 program",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Miss.General｜关键词[香港中文大学 会计 面经]｜因为在整理信息，所以依旧顺便分享一下： —————— 港中文 MACC 我最近关｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:["未按时提交诚信声明表与朗读视频将不安排面试","群面不是发言越多越好，需回应他人并推动讨论形成结论"],
@@ -11389,6 +10867,10 @@ const DATA = {
                 {
                   t:"金矢留学《港中文金融硕士27Fall面试邀请陆续发放》",
                   u:"https://ukpass.org/study/detail-17081.html"
+                },
+                {
+                  t:"小红书 @Miss.General｜关键词[香港中文大学 会计 面经]｜因为在整理信息，所以依旧顺便分享一下： —————— 港中文 MACC 我最近关｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -11528,163 +11010,6 @@ const DATA = {
                 {
                   t:"新东方前途出国《香港中文大学全球商业理学硕士面经》",
                   u:"https://liuxue.xdf.cn/blog/blog_8102692.shtml"
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"在AI时代，你觉得会计最应该掌握的技能是什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Nova｜关键词[香港中文大学 会计 面经]｜昨天下午4点多收到的邮件，今天下午的面试单面变群面……本人其实都没咋准备哈哈哈，｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"追问：你为什么会觉得AI工作过程中可能会出现错误？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Nova｜关键词[香港中文大学 会计 面经]｜昨天下午4点多收到的邮件，今天下午的面试单面变群面……本人其实都没咋准备哈哈哈，｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"官网原句：可先提交申请，后补语言成绩",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @学迹传承的留学服务｜关键词[香港中文大学 会计 面经]｜香港中文大学（深圳）2027年秋季入学会计理学硕士，第七场面试安排已公布。 \t ｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"申请材料对应项：语言成绩证明（托福或雅思或GMAT）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @学迹传承的留学服务｜关键词[香港中文大学 会计 面经]｜香港中文大学（深圳）2027年秋季入学会计理学硕士，第七场面试安排已公布。 \t ｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"没让我自我介绍，就是看了一下我的meeting name和id不一样（因为进正式的时候我忘记改名了）我说我在香港三年了，这是我的香港名字，我想让我自己看起来像个香港人",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Miss.General｜关键词[香港中文大学 会计 面经]｜因为在整理信息，所以依旧顺便分享一下： —————— 港中文 MACC 我最近关｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"他说哪那你concentration是finance那你为什么不申请finance的 program",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Miss.General｜关键词[香港中文大学 会计 面经]｜因为在整理信息，所以依旧顺便分享一下： —————— 港中文 MACC 我最近关｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"香港中文大学硕士申请中：",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @留学择校随手记｜关键词[香港中文大学 会计 面经]｜香港中文大学硕士申请中： 面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院、社科学院、文学院等核心院系，金融、会计、全球传播、经济学、翻译等专业的入围申请者，基本都会收到面试邀请。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @留学择校随手记｜关键词[香港中文大学 会计 面经]｜香港中文大学硕士申请中： 面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"考核围绕个人履历、申请动机、专业素养与行业热点展开，部分专业融入前沿行业议题提问，面试表现直接影响最终录取结果与奖学金评定。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @留学择校随手记｜关键词[香港中文大学 会计 面经]｜香港中文大学硕士申请中： 面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你的学校是什么类型的老师的背景是什么",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @芙橙橙｜关键词[香港中文大学 会计 面经]｜今天下午四点发的面邀 这周四就要面试了啊啊完全没有反应时间感觉..！有没有面过的｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"why pacc",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @芙橙橙｜关键词[香港中文大学 会计 面经]｜今天下午四点发的面邀 这周四就要面试了啊啊完全没有反应时间感觉..！有没有面过的｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么有的ceo会对公司造成很大影响有的不会",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @芙橙橙｜关键词[香港中文大学 会计 面经]｜今天下午四点发的面邀 这周四就要面试了啊啊完全没有反应时间感觉..！有没有面过的｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"why this programme",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[香港中文大学 会计 面经]｜语速不算快，正常语速 要上传passport和cv 1. why this pr｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"遇到不熟悉的领域你怎么解决",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[香港中文大学 会计 面经]｜语速不算快，正常语速 要上传passport和cv 1. why this pr｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"怎么运用你学的accounting knowledge去avoid risk",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[香港中文大学 会计 面经]｜语速不算快，正常语速 要上传passport和cv 1. why this pr｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @Nova｜关键词[香港中文大学 会计 面经]｜昨天下午4点多收到的邮件，今天下午的面试单面变群面……本人其实都没咋准备哈哈哈，｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6a767c700000000005033db2?xsec_token=ABqBalv4oVvP7iWon1BoXhGukEUI4mvvwL6Z_SI2Rqq2c=&xsec_source="
-                },
-                {
-                  t:"小红书 @学迹传承的留学服务｜关键词[香港中文大学 会计 面经]｜香港中文大学（深圳）2027年秋季入学会计理学硕士，第七场面试安排已公布。 \t ｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1d1c06000000001003ee49?xsec_token=ABKf3JJnzr0Sg2yFtuNLfGTe80Em-R9r6zfOZ-WvpyFYI=&xsec_source="
-                },
-                {
-                  t:"小红书 @Miss.General｜关键词[香港中文大学 会计 面经]｜因为在整理信息，所以依旧顺便分享一下： —————— 港中文 MACC 我最近关｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6a6d53850000000008009c00?xsec_token=ABysVmPsd9ackUaYA59PYeQlVTGkOxe_DgdK6CFV1KA00=&xsec_source="
-                },
-                {
-                  t:"小红书 @留学择校随手记｜关键词[香港中文大学 会计 面经]｜香港中文大学硕士申请中： 面试是热门专业的核心筛选环节，覆盖商学院、新闻传播学院｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1e21db000000000602616d?xsec_token=ABBtxB_yxbDzTUvLoAXB-HWVUb187i8gYUlImPnsQbRZk=&xsec_source="
-                },
-                {
-                  t:"小红书 @芙橙橙｜关键词[香港中文大学 会计 面经]｜今天下午四点发的面邀 这周四就要面试了啊啊完全没有反应时间感觉..！有没有面过的｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b057779000000002b0294df?xsec_token=ABUy4Bjv6TMlvKcdoLd83MysIHIIfuRhw-stQS7GQU79o=&xsec_source="
-                },
-                {
-                  t:"小红书 @momo｜关键词[香港中文大学 会计 面经]｜语速不算快，正常语速 要上传passport和cv 1. why this pr｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ac7afd9000000000a022821?xsec_token=ABM-rrnQpyomyoet7uudJAWQBWkl59h7BXg-aOhdJ-WbA=&xsec_source="
                 }
               ]
             }
@@ -13237,6 +12562,14 @@ const DATA = {
                   cat:"27Fall·2026-11-23自动收集",
                   tip:"27Fall 项目扩展 MSAC/FOBF",
                   src:"清柚教育《港科大商学院27Fall AI面试》"
+                },
+                {
+                  en:"⏱️ Lantern AI 面试怎么考？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Mockify-海内外高校AI面试模拟平台（智面）｜关键词[香港科技大学 面试 面经]｜收到港科大商学院本科面邀的同学，近期3 套完整面经放在图里了，每张图就是一场，保｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:[
@@ -13251,6 +12584,10 @@ const DATA = {
               sources:[
                 {
                   t:"用户提供：香港科技大学商学院AI面试指南.pdf",
+                  u:""
+                },
+                {
+                  t:"小红书 @Mockify-海内外高校AI面试模拟平台（智面）｜关键词[香港科技大学 面试 面经]｜收到港科大商学院本科面邀的同学，近期3 套完整面经放在图里了，每张图就是一场，保｜赞赞｜采集2026-12-17｜年份未标注",
                   u:""
                 }
               ]
@@ -13423,147 +12760,6 @@ const DATA = {
                 {
                   t:"新浪·港科大 27Fall 新增 MFA",
                   u:"https://www.sina.cn/news/detail/5361883909457782.html"
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"后来又问了为什么选择HK和hkust的mpp项目。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @jysg｜关键词[香港科技大学 面试 面经]｜tl：10.29提交申请—11.16集齐推荐信—11.24面邀—12.11面试—｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"⏱️ Lantern AI 面试怎么考？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Mockify-海内外高校AI面试模拟平台（智面）｜关键词[香港科技大学 面试 面经]｜收到港科大商学院本科面邀的同学，近期3 套完整面经放在图里了，每张图就是一场，保｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"一分钟回答，最容易漏掉什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Mockify-海内外高校AI面试模拟平台（智面）｜关键词[香港科技大学 面试 面经]｜收到港科大商学院本科面邀的同学，近期3 套完整面经放在图里了，每张图就是一场，保｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"看图一的校园咖啡馆题。题目既问“你会怎么经营”，也问“你要做哪些财务决定”。如果一直讲装修、菜单和选址，很可能时间到了，财务部分还没开口。其实一个想法就能把两问串起来：课间排队时间短，我会让同学提前点单；有了预订量，我就知道第二天该进多少牛奶，再按每杯成本来定价。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Mockify-海内外高校AI面试模拟平台（智面）｜关键词[香港科技大学 面试 面经]｜收到港科大商学院本科面邀的同学，近期3 套完整面经放在图里了，每张图就是一场，保｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"现在在哪？为什么在深圳？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @chennn｜关键词[香港科技大学 面试 面经]｜港科大 MSAC 面经 tl：8.13投递-9.25ai面-10.12发邮件问状｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"本科背景：双语会计本科到底怎么个双语法？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @chennn｜关键词[香港科技大学 面试 面经]｜港科大 MSAC 面经 tl：8.13投递-9.25ai面-10.12发邮件问状｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"会计师事务所实习做了什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @chennn｜关键词[香港科技大学 面试 面经]｜港科大 MSAC 面经 tl：8.13投递-9.25ai面-10.12发邮件问状｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"以后还想回事务所吗？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @chennn｜关键词[香港科技大学 面试 面经]｜港科大 MSAC 面经 tl：8.13投递-9.25ai面-10.12发邮件问状｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"选校：还申了什么？什么情况？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @chennn｜关键词[香港科技大学 面试 面经]｜港科大 MSAC 面经 tl：8.13投递-9.25ai面-10.12发邮件问状｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自我介绍1min",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @o_5uauu｜关键词[香港科技大学 面试 面经]｜面试前等了20多分钟才到我….专业问题就问了两三个 1. 自我介绍1min 2.｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"没有教育相关经历为什么选择我们项目（其实我的cv里有多段教育经历，不知道老师是没看清楚还是咋回事）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @_Glor1aa｜关键词[香港科技大学 面试 面经]｜11.11上午面的 9.40-9.50场 应该是当天第一个 老师稍稍迟了一点 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"当初TLE上午一面下午就发二面邀请了",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @没事多睡｜关键词[香港科技大学 面试 面经]｜11月20提交—11.25面邀—12.1面 顶着final+痛经焦虑地准备面试 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"有没有uu收到二面邀请的呀",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @没事多睡｜关键词[香港科技大学 面试 面经]｜11月20提交—11.25面邀—12.1面 顶着final+痛经焦虑地准备面试 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @jysg｜关键词[香港科技大学 面试 面经]｜tl：10.29提交申请—11.16集齐推荐信—11.24面邀—12.11面试—｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b20ae5a000000001100c14b?xsec_token=AB12KN2i_SFjI_CbM2TnhzJKi7eBihZUT2IkCiHAQVDg4=&xsec_source="
-                },
-                {
-                  t:"小红书 @Mockify-海内外高校AI面试模拟平台（智面）｜关键词[香港科技大学 面试 面经]｜收到港科大商学院本科面邀的同学，近期3 套完整面经放在图里了，每张图就是一场，保｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b0052cc000000001802e6f1?xsec_token=ABUlKYj5OF0FlMXLizMWvSiZIoPJyRGk4twknS0Othk1M=&xsec_source="
-                },
-                {
-                  t:"小红书 @chennn｜关键词[香港科技大学 面试 面经]｜港科大 MSAC 面经 tl：8.13投递-9.25ai面-10.12发邮件问状｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b08ec04000000002903fa9a?xsec_token=ABUBqqdK5rnLqiYUGsXBqt8Ym_cFQOTFWBl1m2d8bHmqQ=&xsec_source="
-                },
-                {
-                  t:"小红书 @o_5uauu｜关键词[香港科技大学 面试 面经]｜面试前等了20多分钟才到我….专业问题就问了两三个 1. 自我介绍1min 2.｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b000234000000001802880a?xsec_token=ABUlKYj5OF0FlMXLizMWvSiYLRg9Ry-yDmC4g-V4-IGVc=&xsec_source="
-                },
-                {
-                  t:"小红书 @_Glor1aa｜关键词[香港科技大学 面试 面经]｜11.11上午面的 9.40-9.50场 应该是当天第一个 老师稍稍迟了一点 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b011623000000002a00e648?xsec_token=ABe9Tlu9Zncm_asson54W73rJrard84rB3IAHdtL_SNbk=&xsec_source="
-                },
-                {
-                  t:"小红书 @没事多睡｜关键词[香港科技大学 面试 面经]｜11月20提交—11.25面邀—12.1面 顶着final+痛经焦虑地准备面试 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b105132000000003400e035?xsec_token=ABbM9giM_NIVTWTQc-40Q0ItQqZFmAJ4rslZ_yZ06GZNo=&xsec_source="
                 }
               ]
             }
@@ -13987,183 +13183,6 @@ const DATA = {
                   cat:"27Fall·2026-11-30自动收集",
                   tip:"公开来源整理，非官方题库",
                   src:"新东方高频题"
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"在你的专业领域里面有什么特别的新技术让你很感兴趣",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @土豆丝｜关键词[香港城市大学 面经]｜简直微微一笑很纳尼了…今天早上10:45面试昨天下午三点半开始总结了几个高频问题｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"你为什么选择你的这个专业",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @土豆丝｜关键词[香港城市大学 面经]｜简直微微一笑很纳尼了…今天早上10:45面试昨天下午三点半开始总结了几个高频问题｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"问题一：如何balance生活与工作？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @心心 momo｜关键词[香港城市大学 面经]｜问题一：如何balance生活与工作？ 我的回答思路：分两部分，先说“workd｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"问题二：你希望你所在城市的industry在未来十年有什么变化？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @心心 momo｜关键词[香港城市大学 面经]｜问题一：如何balance生活与工作？ 我的回答思路：分两部分，先说“workd｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"很多品牌不满意fifa的这种限制，为什么？为什么heinz的方式反而能引起热度",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @。。。｜关键词[香港城市大学 面经]｜背景：FIFA有「clean stadium」洁净球场规则：非官方赞助商的品牌标｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么这种方式比传统营销方式更有效？在什么情况下会产生负面影响",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @。。。｜关键词[香港城市大学 面经]｜背景：FIFA有「clean stadium」洁净球场规则：非官方赞助商的品牌标｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自从八月底考完雅思就没学过英语，耍起了三四个月迎来了第一场港硕面邀，11号发的邀请14号面试，看了一些面经也于事无补[完啦R][完啦R]",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ikol｜关键词[香港城市大学 面经]｜自从八月底考完雅思就没学过英语，耍起了三四个月迎来了第一场港硕面邀，11号发的邀｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"一开始自我介绍一切正常，到了小组讨论我的猪脑也是直接神游天外了，老师说第一遍的时候我都没听清，还让她重复了一次，重复完也只听懂半句，结果就是六分钟的小组讨论我也没说出个所以然来，感谢另外两个组员说了那么多让我有了点启发[完啦R][完啦R]还好最后两个问题是用普通话聊的，说了母语整个人都自信了",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ikol｜关键词[香港城市大学 面经]｜自从八月底考完雅思就没学过英语，耍起了三四个月迎来了第一场港硕面邀，11号发的邀｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"介绍second major",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Sigri_tttt#｜关键词[香港城市大学 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"已经在Second major里学了相关的课程，为什么还会选择sda",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Sigri_tttt#｜关键词[香港城市大学 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"今晚航班取消，明早必须到场，头十分钟怎么做？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @跟栗子去留学｜关键词[香港城市大学 面经]｜港城莞 AI 面全英文作答，3 次机会取最高分。整理 4 道真题，附考察点和简短｜赞15｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q2｜Walk me through the last time a piece of technology failed you at the worst possible moment. What did you do in the first five minutes?",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @跟栗子去留学｜关键词[香港城市大学 面经]｜港城莞 AI 面全英文作答，3 次机会取最高分。整理 4 道真题，附考察点和简短｜赞15｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"设备在最关键时掉链子，头五分钟做了什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @跟栗子去留学｜关键词[香港城市大学 面经]｜港城莞 AI 面全英文作答，3 次机会取最高分。整理 4 道真题，附考察点和简短｜赞15｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"老虎灭绝重要吗？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @跟栗子去留学｜关键词[香港城市大学 面经]｜港城莞 AI 面全英文作答，3 次机会取最高分。整理 4 道真题，附考察点和简短｜赞15｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Q4｜How do you deal with a task you have been avoiding? Tell me about the last one you finally started.",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @跟栗子去留学｜关键词[香港城市大学 面经]｜港城莞 AI 面全英文作答，3 次机会取最高分。整理 4 道真题，附考察点和简短｜赞15｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"怎么处理一直拖延的任务？讲一个最后开始的例子。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @跟栗子去留学｜关键词[香港城市大学 面经]｜港城莞 AI 面全英文作答，3 次机会取最高分。整理 4 道真题，附考察点和简短｜赞15｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"看到有人有，有人没有，还有想问问bar是真的不高吗，一般都是什么专业申请的，跨申好申吗",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @mono｜关键词[香港城市大学 面经]｜看到有人有，有人没有，还有想问问bar是真的不高吗，一般都是什么专业申请的，跨申｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @土豆丝｜关键词[香港城市大学 面经]｜简直微微一笑很纳尼了…今天早上10:45面试昨天下午三点半开始总结了几个高频问题｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b0a49250000000026027f9b?xsec_token=ABmW8MaVSvmcIXH3C0YvkxkO7IpJN-kkNUgc5egm6FYQE=&xsec_source="
-                },
-                {
-                  t:"小红书 @心心 momo｜关键词[香港城市大学 面经]｜问题一：如何balance生活与工作？ 我的回答思路：分两部分，先说“workd｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b06ab94000000002b018ef6?xsec_token=AB1MNp6xRDfDzVD5r0JnDwOT7Jz7Wc--hj6kTjv5_MtR4=&xsec_source="
-                },
-                {
-                  t:"小红书 @。。。｜关键词[香港城市大学 面经]｜背景：FIFA有「clean stadium」洁净球场规则：非官方赞助商的品牌标｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b04fbb7000000002a0240b7?xsec_token=ABwqWqQFDakF5R5D0YSzyRTQSg8K-oMA7JZk3z448b_-w=&xsec_source="
-                },
-                {
-                  t:"小红书 @ikol｜关键词[香港城市大学 面经]｜自从八月底考完雅思就没学过英语，耍起了三四个月迎来了第一场港硕面邀，11号发的邀｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1fbfdb000000001203f067?xsec_token=ABjjZnbQbc-x62iWuCockW-QLk8h6OSooFegOzrxr5oso=&xsec_source="
-                },
-                {
-                  t:"小红书 @Sigri_tttt#｜关键词[香港城市大学 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b2100e9000000000d032aea?xsec_token=AB3QHHy0qcuCGz05HATnGwS4o0RWq3_oyzOy972vM--XE=&xsec_source="
-                },
-                {
-                  t:"小红书 @跟栗子去留学｜关键词[香港城市大学 面经]｜港城莞 AI 面全英文作答，3 次机会取最高分。整理 4 道真题，附考察点和简短｜赞15｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b160cc30000000014023771?xsec_token=ABqqu_3sKjWMg6jn2ArWfIrYKNcPEImIMhpxASy5HTptU=&xsec_source="
-                },
-                {
-                  t:"小红书 @mono｜关键词[香港城市大学 面经]｜看到有人有，有人没有，还有想问问bar是真的不高吗，一般都是什么专业申请的，跨申｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b20e89e000000001100c446?xsec_token=AB12KN2i_SFjI_CbM2TnhzJBQGxG2zGRjOdHtZQTNvlIw=&xsec_source="
                 }
               ]
             }
@@ -16098,99 +15117,6 @@ const DATA = {
                   u:"https://15386.cn/a/474600.html"
                 }
               ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"再介绍一个编程project.. 还有对afa学习有啥帮助（maybe 后面这个没太听清）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @luckkkkkky｜关键词[香港理工大学 面经]｜整场面试大概10分钟 两个男面试官 1. brief-intro 2. why ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"通过开场热身、申请决定、学习方式、做事方式、人际关系、不理想结果、研究生设想和未来规划等环节，全面了解申请者的背景、动机、学习习惯、应对挑战的能力、团队合作经验及未来职业规划，帮助我们更好地评估其适应性和潜力。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小红薯64438409｜关键词[香港理工大学 面经]｜通过开场热身、申请决定、学习方式、做事方式、人际关系、不理想结果、研究生设想和未｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"1 分钟英文自我介绍，忌流水账",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @柏诚留学｜关键词[香港理工大学 面经]｜港理工本科面试和港大不太一样：单人面试是主流，部分专业才群面，设计类还要带作品集｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"全专业必考：为什么选港理工 / 这个专业、优缺点、五年规划、留港还是回内地",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @柏诚留学｜关键词[香港理工大学 面经]｜港理工本科面试和港大不太一样：单人面试是主流，部分专业才群面，设计类还要带作品集｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"思辨题：该不该限制学生用 ChatGPT、科技便利与个人隐私怎么平衡",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @柏诚留学｜关键词[香港理工大学 面经]｜港理工本科面试和港大不太一样：单人面试是主流，部分专业才群面，设计类还要带作品集｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"delay了差不多一个小时，然后没有让我自我介绍什么的直接问问题了，是一个男老师一个女老师，我感觉人还挺好的",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @garofani｜关键词[香港理工大学 面经]｜delay了差不多一个小时，然后没有让我自我介绍什么的直接问问题了，是一个男老师｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么选择这个专业",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @garofani｜关键词[香港理工大学 面经]｜delay了差不多一个小时，然后没有让我自我介绍什么的直接问问题了，是一个男老师｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"然后觉得学校氛围怎么样？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @garofani｜关键词[香港理工大学 面经]｜delay了差不多一个小时，然后没有让我自我介绍什么的直接问问题了，是一个男老师｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @luckkkkkky｜关键词[香港理工大学 面经]｜整场面试大概10分钟 两个男面试官 1. brief-intro 2. why ｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b07c3760000000026012e2c?xsec_token=ABKsCpsaqBG6WbYZbNoVJEWx1w5F3-aSHqFmEpeLMYU54=&xsec_source="
-                },
-                {
-                  t:"小红书 @小红薯64438409｜关键词[香港理工大学 面经]｜通过开场热身、申请决定、学习方式、做事方式、人际关系、不理想结果、研究生设想和未｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6a64847e000000000301e9d7?xsec_token=ABOF-ANpVvXDYsPVADXBuN2thf3Hk1GP5utEhNQF81zhU=&xsec_source="
-                },
-                {
-                  t:"小红书 @柏诚留学｜关键词[香港理工大学 面经]｜港理工本科面试和港大不太一样：单人面试是主流，部分专业才群面，设计类还要带作品集｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ae4718e0000000025003f19?xsec_token=ABQraRTmcGOtNaVtbAdd_Sxke9TOGeQmNYcnDfR-Bljgk=&xsec_source="
-                },
-                {
-                  t:"小红书 @garofani｜关键词[香港理工大学 面经]｜delay了差不多一个小时，然后没有让我自我介绍什么的直接问问题了，是一个男老师｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1918aa00000000130066ed?xsec_token=ABxyXB8v3lBpn7TSS_qU6wVDeKTe9lXvQIhORQ-7CcuTI=&xsec_source="
-                }
-              ]
             }
           ]
         },
@@ -17631,31 +16557,6 @@ const DATA = {
                   kind:"actual",
                   src:"海马课堂 香港恒生大学入学面试内容；凤凰网教育2025招生宣讲",
                   tip:""
-                }
-              ],
-              warnings:["面试问题很可能基于您个人陈述（PS）里的内容展开，带一份 PS 副本在身边。","部分课程可能需面试前或面试当天提交作品集，提前准备。","本科自主招生、零批次提前录取，面试表现优异可获预录取。"],
-              sources:[
-                {
-                  t:"海马课堂 香港恒生大学入学面试内容；凤凰网教育2025招生宣讲",
-                  u:"https://www.highmarktutor.com/news/12373_56.html"
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"时间：11.18申请，11.30面邀，12.4面试，12.10下录取（用了六天，本专业应该都是一周左右，如果你cos同款背景，请别担心）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @3团咲｜关键词[香港恒生大学 面经]｜先说背景：应届汉文本科，均分接近9开头，无语言，两段单位实习，有学校中介（本人现｜赞2｜采集2026-12-17｜年份未标注",
-                  tip:""
                 },
                 {
                   en:"个人关于院校的调查：非八大档中第一qs排名，公立院校，高考一本招生，学费性价比高等等老生常谈，但这个地铁如果到何文田出来似乎要走大坡？难道是旺角东好一点吗？有待观察。",
@@ -17664,121 +16565,17 @@ const DATA = {
                   kind:"actual",
                   src:"小红书 @3团咲｜关键词[香港恒生大学 面经]｜先说背景：应届汉文本科，均分接近9开头，无语言，两段单位实习，有学校中介（本人现｜赞2｜采集2026-12-17｜年份未标注",
                   tip:""
-                },
-                {
-                  en:"HR面（30分钟）HR面以Behavioral行为面试为主，英文自我介绍后切换普通话：",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Joeyce Leung｜关键词[香港恒生大学 面经]｜恒生银行Hang Seng面试经验芬享｜已拿Offer，复盘流程供26/27ng｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Why Hang Seng Bank？Why this program？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Joeyce Leung｜关键词[香港恒生大学 面经]｜恒生银行Hang Seng面试经验芬享｜已拿Offer，复盘流程供26/27ng｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Describe a time you dealt with a difficult client or teammate",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Joeyce Leung｜关键词[香港恒生大学 面经]｜恒生银行Hang Seng面试经验芬享｜已拿Offer，复盘流程供26/27ng｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"介绍之前实习经历，重点讲和金融、客户服务、风险合规相关的项目",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Joeyce Leung｜关键词[香港恒生大学 面经]｜恒生银行Hang Seng面试经验芬享｜已拿Offer，复盘流程供26/27ng｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"开放性情景题：如果客户坚持购买和自身风险等级不匹配的理财产品，你会如何处理？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Joeyce Leung｜关键词[香港恒生大学 面经]｜恒生银行Hang Seng面试经验芬享｜已拿Offer，复盘流程供26/27ng｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"Why Corporate Banking，不是 Why Banking",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Kelvin Ho｜关键词[香港恒生大学 面经]｜28NG 学弟妹们如果顺手把 Hang Seng Bank 当 backup 投｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"CV 全是 IBD 方向，怎么解释这条线也 fit",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Kelvin Ho｜关键词[香港恒生大学 面经]｜28NG 学弟妹们如果顺手把 Hang Seng Bank 当 backup 投｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"让我结合项目简单介绍一下使用了哪些并发、多线程的相关知识。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @晴月｜关键词[香港恒生大学 面经]｜25分钟。部门主管+HR，没开摄像头 1.自我介绍 2.主管介绍部门 3 询问学｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"️为什么是 Hang Seng，为什么留在香港，为什么选定这个业务 stream",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Iris｜关键词[香港恒生大学 面经]｜面完恒生Hang Seng在皇后大道街边站了十分钟 27/28 届的 uu 们，｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自从八月底考完雅思就没学过英语，耍起了三四个月迎来了第一场港硕面邀，11号发的邀请14号面试，看了一些面经也于事无补[完啦R][完啦R]",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ikol｜关键词[香港恒生大学 面经]｜自从八月底考完雅思就没学过英语，耍起了三四个月迎来了第一场港硕面邀，11号发的邀｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"一开始自我介绍一切正常，到了小组讨论我的猪脑也是直接神游天外了，老师说第一遍的时候我都没听清，还让她重复了一次，重复完也只听懂半句，结果就是六分钟的小组讨论我也没说出个所以然来，感谢另外两个组员说了那么多让我有了点启发[完啦R][完啦R]还好最后两个问题是用普通话聊的，说了母语整个人都自信了",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @ikol｜关键词[香港恒生大学 面经]｜自从八月底考完雅思就没学过英语，耍起了三四个月迎来了第一场港硕面邀，11号发的邀｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
                 }
               ],
-              warnings:[],
+              warnings:["面试问题很可能基于您个人陈述（PS）里的内容展开，带一份 PS 副本在身边。","部分课程可能需面试前或面试当天提交作品集，提前准备。","本科自主招生、零批次提前录取，面试表现优异可获预录取。"],
               sources:[
                 {
+                  t:"海马课堂 香港恒生大学入学面试内容；凤凰网教育2025招生宣讲",
+                  u:"https://www.highmarktutor.com/news/12373_56.html"
+                },
+                {
                   t:"小红书 @3团咲｜关键词[香港恒生大学 面经]｜先说背景：应届汉文本科，均分接近9开头，无语言，两段单位实习，有学校中介（本人现｜赞2｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b201e9f000000000f0289dc?xsec_token=AB12KN2i_SFjI_CbM2TnhzJDCoRLpwUNVNNxBUahSMwPM=&xsec_source="
-                },
-                {
-                  t:"小红书 @Joeyce Leung｜关键词[香港恒生大学 面经]｜恒生银行Hang Seng面试经验芬享｜已拿Offer，复盘流程供26/27ng｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6a75ab7d0000000022033545?xsec_token=ABFIEXx-PloCKiMp485yzNPJnW3cdiktgyUO2WAbo2xs4=&xsec_source="
-                },
-                {
-                  t:"小红书 @Kelvin Ho｜关键词[香港恒生大学 面经]｜28NG 学弟妹们如果顺手把 Hang Seng Bank 当 backup 投｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b029c170000000016030892?xsec_token=ABnIGmGx229QCJlv_hYiLgEywL1LkEs3xFPUxufLzgpgE=&xsec_source="
-                },
-                {
-                  t:"小红书 @晴月｜关键词[香港恒生大学 面经]｜25分钟。部门主管+HR，没开摄像头 1.自我介绍 2.主管介绍部门 3 询问学｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ad0a049000000001803a9d5?xsec_token=ABXRYx_u3jM49tyNq4KzCMd1DDEFS2T45J2-LL41MAbr4=&xsec_source="
-                },
-                {
-                  t:"小红书 @Iris｜关键词[香港恒生大学 面经]｜面完恒生Hang Seng在皇后大道街边站了十分钟 27/28 届的 uu 们，｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1287ec00000000140218f9?xsec_token=ABi2CbhrUYi8u2rRxh3zyFSbLHRZ7pXBGFcg5orOfkngE=&xsec_source="
-                },
-                {
-                  t:"小红书 @ikol｜关键词[香港恒生大学 面经]｜自从八月底考完雅思就没学过英语，耍起了三四个月迎来了第一场港硕面邀，11号发的邀｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b1fbfdb000000001203f067?xsec_token=ABjjZnbQbc-x62iWuCockW-QLk8h6OSooFegOzrxr5oso=&xsec_source="
+                  u:""
                 }
               ]
             }
@@ -18394,6 +17191,22 @@ const DATA = {
                   kind:"actual",
                   src:"今日头条 香港都会大学本硕面试真题及通关技巧；海马课堂 本科高年级入学面试（护理学）",
                   tip:""
+                },
+                {
+                  en:"昨天一位港大本科面完的同学跟小满哭诉，他花大钱找外教背了一套极漂亮的“Why HKU”回答，结果刚说完第二句，考官直接打断他：“你前面三个同学也是这么夸我们校园国际化的，能说说你自己的事吗？”",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @小满的港澳面经｜关键词[香港都会大学 面经]｜昨天一位港大本科面完的同学跟小满哭诉，他花大钱找外教背了一套极漂亮的“Why H｜赞｜采集2026-12-17｜年份未标注",
+                  tip:""
+                },
+                {
+                  en:"econ：自我介绍+本科专业理解",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @Blank｜关键词[香港都会大学 面经]｜econ：自我介绍+本科专业理解 未来研究发展方向（因为我说想申请phd） 为啥｜赞1｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:[
@@ -18410,195 +17223,14 @@ const DATA = {
                 {
                   t:"海马课堂 香港都会大学本科高年级入学面试",
                   u:"https://www.highmarktutor.com/qa/17231_57.html"
-                }
-              ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"昨天一位港大本科面完的同学跟小满哭诉，他花大钱找外教背了一套极漂亮的“Why HKU”回答，结果刚说完第二句，考官直接打断他：“你前面三个同学也是这么夸我们校园国际化的，能说说你自己的事吗？”",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小满的港澳面经｜关键词[香港都会大学 面经]｜昨天一位港大本科面完的同学跟小满哭诉，他花大钱找外教背了一套极漂亮的“Why H｜赞｜采集2026-12-17｜年份未标注",
-                  tip:""
                 },
-                {
-                  en:"自我介绍提到了时序分析项目用了SARIMA模型所以问了SARIMA是什么、SARIMA和ARIMA的区别、项目用没用过别的模型、（回答没用过）那还可以用什么",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @夹心饼干咪｜关键词[香港都会大学 面经]｜（全网没看到今年ddm单人面的面经于是来攒个人品） 通知的16:15开始 实际上｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"知不知道bdt 为什么选ddm而不是bdt",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @夹心饼干咪｜关键词[香港都会大学 面经]｜（全网没看到今年ddm单人面的面经于是来攒个人品） 通知的16:15开始 实际上｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"介绍second major",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Sigri_tttt#｜关键词[香港都会大学 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"已经在Second major里学了相关的课程，为什么还会选择sda",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Sigri_tttt#｜关键词[香港都会大学 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"econ：自我介绍+本科专业理解",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Blank｜关键词[香港都会大学 面经]｜econ：自我介绍+本科专业理解 未来研究发展方向（因为我说想申请phd） 为啥｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"未来研究发展方向（因为我说想申请phd）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Blank｜关键词[香港都会大学 面经]｜econ：自我介绍+本科专业理解 未来研究发展方向（因为我说想申请phd） 为啥｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为啥ust+有没有申请别的学校+如何抉择",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Blank｜关键词[香港都会大学 面经]｜econ：自我介绍+本科专业理解 未来研究发展方向（因为我说想申请phd） 为啥｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自我感觉还不错 项目负责老师后面一直在介绍他们项目的concentration？说实话当时没咋听懂 后来才发现是他们的1.5年学制",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Blank｜关键词[香港都会大学 面经]｜econ：自我介绍+本科专业理解 未来研究发展方向（因为我说想申请phd） 为啥｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"dmdp：自我介绍+班级排名",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Blank｜关键词[香港都会大学 面经]｜econ：自我介绍+本科专业理解 未来研究发展方向（因为我说想申请phd） 为啥｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"1 why management",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[香港都会大学 面经]｜先上传护照，要图片格式的不是pdf的，然后开始。问答总共15分钟左右吧。 顺序记｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"-what was your contribution",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[香港都会大学 面经]｜先上传护照，要图片格式的不是pdf的，然后开始。问答总共15分钟左右吧。 顺序记｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"3 在different backgrounds（multinational team）你怎么做",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[香港都会大学 面经]｜先上传护照，要图片格式的不是pdf的，然后开始。问答总共15分钟左右吧。 顺序记｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"- cultural difference会怎么影响organisation，怎么应对",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[香港都会大学 面经]｜先上传护照，要图片格式的不是pdf的，然后开始。问答总共15分钟左右吧。 顺序记｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"是否来过hongkong？why Hong Kong？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ronin'｜关键词[香港都会大学 面经]｜PolyUBDC（已收到offer版）面经分享 tl：9.14递交-9.｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么选择PolyU",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ronin'｜关键词[香港都会大学 面经]｜PolyUBDC（已收到offer版）面经分享 tl：9.14递交-9.｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么选择BDC",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ronin'｜关键词[香港都会大学 面经]｜PolyUBDC（已收到offer版）面经分享 tl：9.14递交-9.｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么GPA低？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ronin'｜关键词[香港都会大学 面经]｜PolyUBDC（已收到offer版）面经分享 tl：9.14递交-9.｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么我们要选择你？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @Ronin'｜关键词[香港都会大学 面经]｜PolyUBDC（已收到offer版）面经分享 tl：9.14递交-9.｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
                 {
                   t:"小红书 @小满的港澳面经｜关键词[香港都会大学 面经]｜昨天一位港大本科面完的同学跟小满哭诉，他花大钱找外教背了一套极漂亮的“Why H｜赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b234dfc0000000026010a30?xsec_token=ABK7sYzMWqURFKrvTAF3JgQ6-hb6-n1UfdE45d3TAeaQw=&xsec_source="
-                },
-                {
-                  t:"小红书 @夹心饼干咪｜关键词[香港都会大学 面经]｜（全网没看到今年ddm单人面的面经于是来攒个人品） 通知的16:15开始 实际上｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b2256f00000000013009dc5?xsec_token=ABJW-xlZ_5lUi5GkWkv3NL43x8tAzCHLyIydeuAbf6bKI=&xsec_source="
-                },
-                {
-                  t:"小红书 @Sigri_tttt#｜关键词[香港都会大学 面经]｜来攒一波人品 面试官是Dr Wong，人超级无敌nice，强推！ 被问到了以下问｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b2100e9000000000d032aea?xsec_token=AB3QHHy0qcuCGz05HATnGwS4o0RWq3_oyzOy972vM--XE=&xsec_source="
+                  u:""
                 },
                 {
                   t:"小红书 @Blank｜关键词[香港都会大学 面经]｜econ：自我介绍+本科专业理解 未来研究发展方向（因为我说想申请phd） 为啥｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ab378da000000001a023af1?xsec_token=ABwWTeT6ubY6cxFAKTwZbO_-f0BaIi9k0gwWZ5yl6R0AY=&xsec_source="
-                },
-                {
-                  t:"小红书 @momo｜关键词[香港都会大学 面经]｜先上传护照，要图片格式的不是pdf的，然后开始。问答总共15分钟左右吧。 顺序记｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ad18e50000000001203b97a?xsec_token=ABwaiEB2ned1K61OZWTaL5Sow-SDv-Jp_5Ibw4A9CQGgo=&xsec_source="
-                },
-                {
-                  t:"小红书 @Ronin'｜关键词[香港都会大学 面经]｜PolyUBDC（已收到offer版）面经分享 tl：9.14递交-9.｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b0fe2590000000026006576?xsec_token=ABTHcz45GUfEQMuxhRQWEliii3sQirZJWOa1Oc49Bie3M=&xsec_source="
+                  u:""
                 }
               ]
             }
@@ -19514,103 +18146,6 @@ const DATA = {
                   u:"https://m.ieduchina.com/abroad/abroad/202501/124352.html"
                 }
               ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"听我的自我介绍后发现对文学方向更感兴趣，问文学里喜欢哪一种",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @DianaYuan｜关键词[澳门大学 面经]｜1.自我介绍 2.听我的自我介绍后发现对文学方向更感兴趣，问文学里喜欢哪一种 3｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"弗兰肯斯坦中怪物不能称为人，怎么体现黑暗面",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @DianaYuan｜关键词[澳门大学 面经]｜1.自我介绍 2.听我的自我介绍后发现对文学方向更感兴趣，问文学里喜欢哪一种 3｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自我介绍，然后选择linguistics侧还是literature侧",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @LeoZHN｜关键词[澳门大学 面经]｜专业：MA in English Studies Programme 202｜赞2｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"作为一名硕士学生，你认为最需要具备的品质是什么？（该问题由负责literature侧的老师提出）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @LeoZHN｜关键词[澳门大学 面经]｜专业：MA in English Studies Programme 202｜赞2｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"读三四年也是一笔不小的开销，所以后面就把申请重心放在了澳门。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @薄荷脑袋｜关键词[澳门大学 面经]｜关于我，陆本+KCL硕士Pass，目前澳门大学PhD在读！ \t 本人巨P，2｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"雅思怎么考到7.0的",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @芋泥麻薯｜关键词[澳门大学 面经]｜12.3澳门大学传播学新传Communication面试 tl：10月初申请-1｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"自我介绍也没有，上来直接问问题（用中文）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小胖胖子｜关键词[澳门大学 面经]｜面试快到起飞 全程感觉五分钟不到 自我介绍也没有，上来直接问问题（用中文） ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"为什么要选择这个专业",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @小胖胖子｜关键词[澳门大学 面经]｜面试快到起飞 全程感觉五分钟不到 自我介绍也没有，上来直接问问题（用中文） ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @DianaYuan｜关键词[澳门大学 面经]｜1.自我介绍 2.听我的自我介绍后发现对文学方向更感兴趣，问文学里喜欢哪一种 3｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/67dd1209000000001c03eac6?xsec_token=ABzB0kuoLWrfYExdSrdufwUHJfvb35O-JynMtYPfMCJ6c=&xsec_source="
-                },
-                {
-                  t:"小红书 @LeoZHN｜关键词[澳门大学 面经]｜专业：MA in English Studies Programme 202｜赞2｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/67dce031000000001a00785c?xsec_token=AB2oKEKCbinyM178MLmeeonTgLN0DEs0Mr08rxUCwwFz0=&xsec_source="
-                },
-                {
-                  t:"小红书 @薄荷脑袋｜关键词[澳门大学 面经]｜关于我，陆本+KCL硕士Pass，目前澳门大学PhD在读！ \t 本人巨P，2｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b2368dd00000000290102f9?xsec_token=ABK7sYzMWqURFKrvTAF3JgQ-Q1zvUANXPE0SuGep-XPE4=&xsec_source="
-                },
-                {
-                  t:"小红书 @芋泥麻薯｜关键词[澳门大学 面经]｜12.3澳门大学传播学新传Communication面试 tl：10月初申请-1｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/692feec90000000019025292?xsec_token=ABMN80MfdqFtpAmwobr-M06MKZkx-3ss_nkoW5JPabmSE=&xsec_source="
-                },
-                {
-                  t:"小红书 @小胖胖子｜关键词[澳门大学 面经]｜面试快到起飞 全程感觉五分钟不到 自我介绍也没有，上来直接问问题（用中文） ｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/67ea59c0000000001c00e4e4?xsec_token=AB-yzhOHMtSgj79ps0Out7TvcA_tYcxkEXwM1IoS5jm2o=&xsec_source="
-                }
-              ]
             }
           ]
         },
@@ -19906,6 +18441,14 @@ const DATA = {
                   kind:"actual",
                   src:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
                   tip:""
+                },
+                {
+                  en:"公司金融讲了什么？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @momo｜关键词[澳门科技大学 面经]｜一共是两个老师 两个老师都会问题 第一个老师会问的比较基础的问题 1.自我介绍 ｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:["关注近期金融热点并准备个人看法","项目/实习经历会被追问细节"],
@@ -19913,6 +18456,10 @@ const DATA = {
                 {
                   t:"国际教育网 24Fall 澳科大会计/金融/MBA 面经（m.ieduchina.com/school/202403/109781）",
                   u:"https://m.ieduchina.com/school/education/202403/109781.html"
+                },
+                {
+                  t:"小红书 @momo｜关键词[澳门科技大学 面经]｜一共是两个老师 两个老师都会问题 第一个老师会问的比较基础的问题 1.自我介绍 ｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -20164,6 +18711,14 @@ const DATA = {
                   kind:"actual",
                   src:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
                   tip:""
+                },
+                {
+                  en:"财富管理讲了什么？",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @momo｜关键词[澳门科技大学 面经]｜一共是两个老师 两个老师都会问题 第一个老师会问的比较基础的问题 1.自我介绍 ｜赞赞｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:["举例证明能力（证书/活动/担任角色）","设备提前调试，形象干净整洁"],
@@ -20171,6 +18726,10 @@ const DATA = {
                 {
                   t:"考而思 澳科大管理学硕士面试问题（kaoersi.com/ask/14728）",
                   u:"https://kaoersi.com/ask/14728.html"
+                },
+                {
+                  t:"小红书 @momo｜关键词[澳门科技大学 面经]｜一共是两个老师 两个老师都会问题 第一个老师会问的比较基础的问题 1.自我介绍 ｜赞赞｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -20994,6 +19553,14 @@ const DATA = {
                   kind:"actual",
                   src:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
                   tip:""
+                },
+                {
+                  en:"澳门科技大学博士第二轮申请开始啦",
+                  zh:"",
+                  cat:"面经",
+                  kind:"actual",
+                  src:"小红书 @杂草地｜关键词[澳门科技大学 面经]｜澳门科技大学博士第二轮申请开始啦 截止时间2027年3月31日18:00截止 博｜赞3｜采集2026-12-17｜年份未标注",
+                  tip:""
                 }
               ],
               warnings:["很多问题围绕简历来问，务必熟悉简历内容","听不懂可请老师重复一遍"],
@@ -21001,6 +19568,10 @@ const DATA = {
                 {
                   t:"百度好看点 澳科大硕士面试全攻略（mbd.baidu.com）",
                   u:"https://mbd.baidu.com/newspage/data/dtlandingsuper"
+                },
+                {
+                  t:"小红书 @杂草地｜关键词[澳门科技大学 面经]｜澳门科技大学博士第二轮申请开始啦 截止时间2027年3月31日18:00截止 博｜赞3｜采集2026-12-17｜年份未标注",
+                  u:""
                 }
               ]
             },
@@ -21437,123 +20008,6 @@ const DATA = {
                   tip:""
                 }
               ]
-            },
-            {
-              stage:"研究生",
-              stageKey:"gr",
-              prog:"小红书面经（自动采集·逐条标来源）",
-              interviewType:"",
-              official:[],
-              flow:[],
-              questions:[
-                {
-                  en:"澳门科技大学博士第二轮申请开始啦",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @杂草地｜关键词[澳门科技大学 面经]｜澳门科技大学博士第二轮申请开始啦 截止时间2027年3月31日18:00截止 博｜赞3｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"最近刷到好多今年申请澳科大的人收到了面试，在小红书上求问经验。",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @笑忘那首歌｜关键词[澳门科技大学 面经]｜最近刷到好多今年申请澳科大的人收到了面试，在小红书上求问经验。 \t 今天刚好｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"英文提问：我为什么要选择来澳门读书？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @笑忘那首歌｜关键词[澳门科技大学 面经]｜最近刷到好多今年申请澳科大的人收到了面试，在小红书上求问经验。 \t 今天刚好｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"英文提问：如果被录取了，最想在澳科大得到什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @笑忘那首歌｜关键词[澳门科技大学 面经]｜最近刷到好多今年申请澳科大的人收到了面试，在小红书上求问经验。 \t 今天刚好｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"介绍一下你的家乡2.解释一下机会成本",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @你好我问一下｜关键词[澳门科技大学 面经]｜号主准备了半天英文自我介绍和有关计量的专业知识，结果面试官就问了两个问题： 1.｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"公司金融讲了什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[澳门科技大学 面经]｜一共是两个老师 两个老师都会问题 第一个老师会问的比较基础的问题 1.自我介绍 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"财富管理讲了什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[澳门科技大学 面经]｜一共是两个老师 两个老师都会问题 第一个老师会问的比较基础的问题 1.自我介绍 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"计量经济讲了什么？",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @momo｜关键词[澳门科技大学 面经]｜一共是两个老师 两个老师都会问题 第一个老师会问的比较基础的问题 1.自我介绍 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"开始先让我自我介绍，接着问了我作品集中游戏Demo部分的问题，关于虚幻五引擎的部分我没太能答上来，答得不太好，还答错了一个基础概念，被问了真的学明白了吗",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @我们这一生都不会互相理解了｜关键词[澳门科技大学 面经]｜面试时间写的是4：00到4：30，但是四点半过了才让我进的会议，第二机位声音没关｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                },
-                {
-                  en:"没有自我介绍环节直接是问题 （问了我6个问题）",
-                  zh:"",
-                  cat:"面经",
-                  kind:"actual",
-                  src:"小红书 @棠文斐yu｜关键词[澳门科技大学 面经]｜没有自我介绍环节直接是问题 （问了我6个问题） \t 1.看你学了国际会计你知道那｜赞1｜采集2026-12-17｜年份未标注",
-                  tip:""
-                }
-              ],
-              warnings:[],
-              sources:[
-                {
-                  t:"小红书 @杂草地｜关键词[澳门科技大学 面经]｜澳门科技大学博士第二轮申请开始啦 截止时间2027年3月31日18:00截止 博｜赞3｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6afd3ac2000000001802648f?xsec_token=ABt-qg-JjmwPkx0EQQTjlQdHsaUm00ajwoBc_ymY42WTg=&xsec_source="
-                },
-                {
-                  t:"小红书 @笑忘那首歌｜关键词[澳门科技大学 面经]｜最近刷到好多今年申请澳科大的人收到了面试，在小红书上求问经验。 \t 今天刚好｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ac9c62400000000150056ea?xsec_token=ABgjFf_1XMM3-y-Y0tgeyFEjC3RCL6IPt7j-aPgOq22Es=&xsec_source="
-                },
-                {
-                  t:"小红书 @你好我问一下｜关键词[澳门科技大学 面经]｜号主准备了半天英文自我介绍和有关计量的专业知识，结果面试官就问了两个问题： 1.｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6aed43e3000000002b00ea64?xsec_token=ABtoJ5x0IGdQBzj_VG-oxs7JdXcwc-3g1_9ZP026C0wxk=&xsec_source="
-                },
-                {
-                  t:"小红书 @momo｜关键词[澳门科技大学 面经]｜一共是两个老师 两个老师都会问题 第一个老师会问的比较基础的问题 1.自我介绍 ｜赞赞｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6aeda180000000000803aab8?xsec_token=ABtoJ5x0IGdQBzj_VG-oxs7HdBZFQNMjGHW3FhJVOlSyU=&xsec_source="
-                },
-                {
-                  t:"小红书 @我们这一生都不会互相理解了｜关键词[澳门科技大学 面经]｜面试时间写的是4：00到4：30，但是四点半过了才让我进的会议，第二机位声音没关｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6b19344f000000001100c5e9?xsec_token=ABxyXB8v3lBpn7TSS_qU6wVEbmPnPpHPsVpdvbSO_fou8=&xsec_source="
-                },
-                {
-                  t:"小红书 @棠文斐yu｜关键词[澳门科技大学 面经]｜没有自我介绍环节直接是问题 （问了我6个问题） \t 1.看你学了国际会计你知道那｜赞1｜采集2026-12-17｜年份未标注",
-                  u:"https://www.xiaohongshu.com/search_result/6ad0634a000000001402dfca?xsec_token=ABXRYx_u3jM49tyNq4KzCMd2ir9CapIu2KbTClYTmZis0=&xsec_source="
-                }
-              ]
             }
           ]
         }
@@ -21562,373 +20016,744 @@ const DATA = {
   ]
 };
 /* ============ 渲染 ============ */
+
 const $=s=>document.querySelector(s);
+
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
 let CUR={region:"all",stage:"all",school:"all",kw:""};
 
+
+
 function allCards(){
+
   const out=[];
+
   DATA.regions.forEach(r=>r.schools.forEach(s=>s.programs.forEach((p,pi)=>{
+
     // 稳定 id：地区-院校-专业序号，取自数据固定下标，不随筛选/搜索变化，
+
     // 保证「每个国别下每所院校每个专业」都有一条唯一、长期有效的独立分享链接
+
     out.push({region:r, school:s, prog:p, pid:r.id+'-'+s.id+'-'+pi});
+
   })));
+
   return out;
+
 }
+
 function match(card){
+
   const {region,school,prog}=card;
+
   if(CUR.region!=="all" && region.id!==CUR.region) return false;
+
   if(CUR.school!=="all" && school.id!==CUR.school) return false;
+
   if(CUR.stage!=="all" && prog.stageKey!==CUR.stage) return false;
+
   const kw=CUR.kw.trim().toLowerCase();
+
   if(kw){
+
     const hay=[region.name,region.en,school.name,school.abbr,prog.stage,prog.prog,prog.interviewType,
+
       (prog.questions||[]).map(q=>q.en+" "+(q.zh||"")+" "+(q.cat||"")).join(" "),
+
       (prog.warnings||[]).join(" "), (prog.official||[]).map(o=>o.k+" "+o.v).join(" ")].join(" ").toLowerCase();
+
     if(!hay.includes(kw)) return false;
+
   }
+
   return true;
+
 }
+
 function qHtml(q){
+
   if(!q) return "";
+
   const tag = q.kind==="actual"
+
     ? '<span class="tag actual">原题</span>'
+
     : '<span class="tag variant">变体</span>';
+
   const cat = q.cat?`<span class="cat">${esc(q.cat)}</span>`:"";
+
   const tip = q.tip?`<span class="tip">💡 ${esc(q.tip)}</span>`:"";
+
   const src = q.src?`<span class="src">　来源：${esc(q.src)}</span>`:"";
+
   const zh = q.zh?`<div class="zh">${esc(q.zh)}</div>`:"";
+
   return `<div class="q">${tag}<div class="body"><div class="en">${esc(q.en)}</div>${zh}${cat}${tip}${src}</div></div>`;
+
 }
+
 function cardHtml(card,pid){
+
   const {region,school,prog}=card;
+
   const stageCls = prog.stageKey==="gr"?"gr":"ug";
+
   const stageTxt = prog.stageKey==="gr"?"研究生":"本科";
+
   if(prog.pending){
+
     return `<div class="pending"><span class="stage ${stageCls}">${stageTxt}</span> &nbsp;<b>${esc(prog.prog)}</b><br>${esc((prog.warnings||[]).join(" "))}</div>`;
+
   }
+
   const official = (prog.official||[]).map(o=>`<div class="off${/来源/.test(o.k||'')?' off-src':''}"><span class="k">${esc(o.k)}</span><span class="v">${esc(o.v)}</span></div>`).join("");
+
   const flow = (prog.flow&&prog.flow.length)?`<ul class="flow">${prog.flow.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:"";
+
   const questions = (prog.questions&&prog.questions.length)?`<div class="blk"><div class="blk-t">真题 / 题目</div>${prog.questions.map(qHtml).join("")}</div>`:"";
+
   const warns = (prog.warnings||[]).length?`<div class="blk"><div class="blk-t">避坑提醒</div><ul class="warn">${prog.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:"";
+
   const srcs = (prog.sources||[]).length?`<div class="blk srcblk"><div class="blk-t">参考来源</div><div class="srcs">${prog.sources.map(s=>s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`:`<span class="srclocal">${esc(s.t)}</span>`).join(" &nbsp;·&nbsp; ")}</div></div>`:"";
+
   return `<div class="card" data-pid="${pid}">
+
     <button class="sharebtn" data-pid="${pid}" title="复制此条面经的单独链接">🔗 复制链接</button>
+
     <div class="card-h">
+
       <span class="stage ${stageCls}">${stageTxt}</span>
+
       <h4>${esc(prog.prog)}</h4>
+
       <div class="itype"><b>面试形式：</b>${esc(prog.interviewType)}</div>
+
     </div>
+
     <div class="card-b">
+
       ${official?`<div class="blk"><div class="blk-t">官方信息</div>${official}</div>`:""}
+
       ${flow?`<div class="blk"><div class="blk-t">面试流程</div>${flow}</div>`:""}
+
       ${questions}
+
       ${warns}
+
       ${srcs}
+
     </div>
+
   </div>`;
+
 }
+
 function render(){
+
   // stats
+
   const total = allCards().filter(c=>!c.prog.pending).length;
+
   let qn=0, sn=0;
+
   DATA.regions.forEach(r=>r.schools.forEach(s=>s.programs.forEach(p=>{
+
     if(p.pending) return;
+
     if(p.questions) qn+=p.questions.length;
+
     if(p.sources) sn+=p.sources.length;
+
   })));
+
   $("#stats").innerHTML=[
+
     [DATA.regions.length,"覆盖地区",0],
+
     [total,"已建项目板块",1],
+
     [qn,"已收录题目",0],
+
     [sn,"可溯源来源",0]
+
   ].map(x=>`<div class="stat${x[2]?' hi':''}"><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join("");
 
+
+
   // board
+
   const shown = allCards().filter(match);
+
   let html="";
+
   DATA.regions.forEach(r=>{
+
     if(CUR.region!=="all" && r.id!==CUR.region) return;
+
     const rs = shown.filter(c=>c.region.id===r.id);
+
     if(!rs.length) return;
+
     html+=`<section class="region" id="reg-${r.id}">
+
       <div class="rhead"><span class="flag">${r.flag}</span><h2>${esc(r.name)}</h2><span class="en">${esc(r.en)}</span></div>
+
       <div class="rline" style="background:${r.color}"></div>
+
       <div class="rdesc">${esc(r.desc)}</div>`;
+
     // group by school
+
     const bySchool={};
+
     rs.forEach(c=>{(bySchool[c.school.id]=bySchool[c.school.id]||[]).push(c);});
+
     Object.keys(bySchool).forEach(sid=>{
+
       const list=bySchool[sid]; const sc=list[0].school;
+
       html+=`<div class="school" id="sch-${sid}"><div class="badge" style="background:${sc.color}">${esc(sc.abbr.slice(0,4))}</div>
+
         <div><h3>${esc(sc.name)}</h3><div class="sc">${esc(sc.abbr)}</div></div></div>`;
+
       html+=`<div class="cards">${list.map(c=>cardHtml(c, c.pid)).join("")}</div>`;
+
     });
+
     html+=`</section>`;
+
   });
+
   $("#board").innerHTML = html || `<div class="empty">没有匹配的项目<br><br>换个关键词，或点「全部」重置</div>`;
+
 }
+
 function renderStageFilters(){
+
   const opts=[["all","全部"],["ug","本科"],["gr","研究生"]];
+
   $("#stageFilters").innerHTML=opts.map(o=>`<button class="schip${CUR.stage===o[0]?' on':''}" data-s="${o[0]}">${o[1]}</button>`).join("");
+
   document.querySelectorAll('.schip').forEach(b=>b.addEventListener('click',()=>{
+
     CUR.stage=b.dataset.s; renderStageFilters(); render();
+
   }));
+
 }
+
 function renderSchoolIndex(){
+
   const regs=DATA.regions.filter(r=>CUR.region==="all"||r.id===CUR.region);
+
   let chips=`<button class="stab${CUR.school==="all"?' on':''}" data-sch="all">全部院校</button>`;
+
   regs.forEach(r=>r.schools.forEach(s=>{
+
     chips+=`<button class="stab${CUR.school===s.id?' on':''}" data-sch="${s.id}" title="${esc(r.name)} · ${esc(s.name)}"><span class="dot" style="background:${s.color}"></span>${esc(s.abbr)}</button>`;
+
   }));
+
   $("#schoolIndex").innerHTML=`<span class="lbl">院校索引</span>`+chips;
+
   document.querySelectorAll('.stab').forEach(b=>b.addEventListener('click',()=>{
+
     const sid=b.dataset.sch;
+
     if(sid==="all"){ CUR.school="all"; }
+
     else{
+
       const reg=DATA.regions.find(r=>r.schools.some(s=>s.id===sid));
+
       if(!reg) return;
+
       CUR.school=sid; CUR.region=reg.id;
+
       document.querySelectorAll('.rtab').forEach(x=>x.classList.toggle('on',x.dataset.r===reg.id));
+
     }
+
     renderSchoolIndex(); render();
+
     if(CUR.school!=="all"){
+
       const el=document.getElementById('sch-'+CUR.school);
+
       if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+
     } else window.scrollTo({top:0,behavior:'smooth'});
+
   }));
+
 }
+
 document.querySelectorAll('.rtab').forEach(b=>b.addEventListener('click',()=>{
+
   CUR.region=b.dataset.r; CUR.school="all";
+
   document.querySelectorAll('.rtab').forEach(x=>x.classList.remove('on'));
+
   b.classList.add('on');
+
   renderSchoolIndex();
+
   render();
+
   if(b.dataset.r!=="all"){
+
     const el=document.getElementById('reg-'+b.dataset.r);
+
     if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+
   } else window.scrollTo({top:0,behavior:'smooth'});
+
 }));
+
 $("#q").addEventListener('input',e=>{CUR.kw=e.target.value; render();});
+
 $("#upd").textContent="覆盖 加拿大 · 新加坡 · 香港 · 澳门 四大板块，本科与研究生分阶段呈现";
+
 $("#foot").textContent=DATA.meta.lastUpdated;
+
 renderStageFilters();
+
 renderSchoolIndex();
+
 render();
 
+
+
 /* ============ 投稿功能 ============ */
+
 /* 纯静态站点，不接第三方表单服务：submitEndpoint 留空，统一走 mailto 到 ownerEmail。
+
    投稿人点提交 → 调起其本机邮件客户端发送给主控人；同时自动把投稿内容复制到剪贴板，
+
    以防对方没装邮件客户端导致内容丢失（可自行粘贴发到 ownerEmail）。 */
+
 const CONFIG = {
+
   submitEndpoint: "",                          // 留空 = 不接任何第三方接口
+
   ownerEmail: "elainexdf23ca@163.com"          // ← 主控人收件邮箱
+
 };
 
+
+
 (function(){
+
   const ov = document.getElementById('contribOverlay');
+
   const open = ()=> ov.classList.add('on');
+
   const close = ()=> ov.classList.remove('on');
+
   document.getElementById('openContrib').addEventListener('click', open);
+
   document.getElementById('closeContrib').addEventListener('click', close);
+
   document.getElementById('cancelContrib').addEventListener('click', close);
+
   ov.addEventListener('click', e=>{ if(e.target===ov) close(); });
+
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') close(); });
 
+
+
   const $ = id => document.getElementById(id);
+
   const status = $('contribStatus');
+
   $('sendContrib').addEventListener('click', async ()=>{
+
     const v = {
+
       region: $('c_region').value, stage: $('c_stage').value,
+
       school: $('c_school').value.trim(), prog: $('c_prog').value.trim(),
+
       questions: $('c_qs').value.trim(), kind: $('c_kind').value,
+
       year: $('c_year').value, srctype: $('c_srctype').value,
+
       src: $('c_src').value.trim(), contact: $('c_contact').value.trim()
+
     };
+
     if(!v.school || !v.prog || !v.questions){
+
       status.textContent = '请填写学校、项目/专业、面经题目（带 * 为必填）'; status.className='status err'; return;
+
     }
+
     const payload = {
+
       region:v.region, stage:v.stage, school:v.school, program:v.prog,
+
       questions:v.questions, kind:v.kind, year:v.year,
+
       source_type:v.srctype, source_detail:v.src, contact:v.contact,
+
       submitted_at:new Date().toISOString()
+
     };
+
     const btn = $('sendContrib'); btn.disabled = true;
+
     status.textContent = '提交中…'; status.className='status';
 
+
+
     // 优先 POST 到接口
+
     if(CONFIG.submitEndpoint && !CONFIG.submitEndpoint.includes('YOUR_FORM_ID')){
+
       try{
+
         const r = await fetch(CONFIG.submitEndpoint,{
+
           method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+
           body: JSON.stringify(payload)
+
         });
+
         if(r.ok){ status.textContent='✓ 投稿已提交，感谢分享！管理员审核后会合并进看板。'; status.className='status ok'; resetForm(); }
+
         else { status.textContent='提交返回异常（'+r.status+'），可改用邮件发送。'; status.className='status err'; }
+
       }catch(err){
+
         status.textContent='网络提交失败：'+err.message+'，可改用邮件发送。'; status.className='status err';
+
       }
+
       btn.disabled = false; return;
+
     }
+
     // 兜底：mailto。同时把内容复制到剪贴板——对方若没装邮件客户端，
+
     // mailto 会静默失败，有了复制就不会丢投稿，可自行粘贴发到收件邮箱。
+
     if(CONFIG.ownerEmail && !CONFIG.ownerEmail.includes('example.com')){
+
       const body = `【面经投稿】\n地区：${v.region}\n阶段：${v.stage}\n学校：${v.school}\n项目/专业：${v.prog}\n题目性质：${v.kind}\n年份：${v.year}\n来源类型：${v.srctype}\n来源详情：${v.src}\n联系方式：${v.contact}\n\n面经题目：\n${v.questions}`;
+
       copyText(body);
+
       window.location.href = `mailto:${CONFIG.ownerEmail}?subject=${encodeURIComponent('面经投稿-'+v.school+'-'+v.prog)}&body=`+encodeURIComponent(body);
+
       status.textContent='已调起邮件客户端，发送即完成投稿；投稿内容也已复制。若没弹出邮件窗口，请把已复制的内容发到 '+CONFIG.ownerEmail;
+
       status.className='status ok';
+
       btn.disabled = false; return;
+
     }
+
     status.textContent='尚未配置收件邮箱（CONFIG.ownerEmail），请主控人填写后再提交。';
+
     status.className='status err'; btn.disabled = false;
+
   });
 
+
+
   function resetForm(){ $('c_school').value=''; $('c_prog').value=''; $('c_qs').value=''; $('c_src').value=''; $('c_contact').value=''; }
+
 })();
+
+
 
 /* ============ 单条面经独立链接 + 只读聚焦视图 + 访客分享 ============ */
+
 function copyText(t){
+
   if(navigator.clipboard && navigator.clipboard.writeText){ return navigator.clipboard.writeText(t); }
+
   const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+
   try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); return Promise.resolve();
+
 }
+
+
 
 /* 分享签名：把 pid 绑定成校验码，防止「随手改 pid / 删校验」就免密码看别条。
+
    密钥写在前端源码里，仅防普通篡改、非加密安全；真正隔离需服务端鉴权。 */
+
 const SHARE_SECRET = "ib-share-2026";
+
 function shareSig(pid){
+
   const s = pid + "|" + SHARE_SECRET;
+
   let h = 5381;
+
   for(let i=0;i<s.length;i++){ h = ((h<<5) + h + s.charCodeAt(i)) >>> 0; }
+
   return h.toString(36);
+
 }
+
 function parseShareHash(){
+
   const m = location.hash.match(/^#p=([^&]+)&g=([^&]+)$/);
+
   if(!m) return null;
+
   let pid; try{ pid = decodeURIComponent(m[1]); }catch(e){ return null; }
+
   if(shareSig(pid) !== m[2]) return null;   // 签名不符 → 视为主链接(需密码)
+
   return pid;
+
 }
+
 /* 页面加载时一次性判定：是否为「免密码访客专属链接」 */
+
 const GUEST_PID = parseShareHash();
 
+
+
 /* 主控人在主看板点「复制链接」→ 生成带签名的免密码专属链接 */
+
 document.addEventListener('click', e=>{
+
   const b=e.target.closest('.sharebtn'); if(!b) return;
+
   const pid=b.dataset.pid;
+
   const link=location.origin+location.pathname+'#p='+encodeURIComponent(pid)+'&g='+shareSig(pid);
+
   copyText(link).then(()=>{ const old=b.textContent; b.textContent='✓ 已复制（免密码）'; setTimeout(()=>b.textContent=old,1500); });
+
 });
 
+
+
 const fbar=document.getElementById('fbar');
+
 function findCard(pid){
+
   return Array.prototype.find.call(document.querySelectorAll('.card[data-pid]'), el=>el.dataset.pid===pid) || null;
+
 }
+
 function setFocus(pid){
+
   const card=findCard(pid);
+
   if(!card){ clearFocus(); return; }
+
   document.body.classList.add('focus');
+
   document.querySelectorAll('.region').forEach(r=>r.style.display='none');
+
   const region=card.closest('.region'); if(region) region.style.display='';
+
   if(region){
+
     region.querySelectorAll('.school').forEach(s=>s.style.display='none');
+
     region.querySelectorAll('.card').forEach(c=>{ if(c!==card) c.style.display='none'; });
+
   }
+
   const tag=document.getElementById('fbarTag');
+
   const h4=card.querySelector('h4'); if(tag&&h4) tag.textContent=h4.textContent;
+
   fbar.classList.add('on'); card.scrollIntoView({block:'start'});
+
   card.classList.add('flash'); setTimeout(()=>card.classList.remove('flash'),1600);
+
 }
+
 function clearFocus(){
+
   if(GUEST_PID) return;   // 访客锁死单条，禁止退出聚焦回到主看板
+
   document.body.classList.remove('focus');
+
   document.querySelectorAll('.region,.school,.card').forEach(el=>el.style.display='');
+
   fbar.classList.remove('on');
+
 }
+
 /* 访客只读模式：重建 board，物理上只保留「只读标题 + 目标那一条卡片」。
+
    不依赖 .school/.cards 的 DOM 层级假设（两者是兄弟节点），彻底避免漏删其它专业。 */
+
 function applyGuest(pid){
+
   const card=findCard(pid);
+
   const board=document.getElementById('board');
+
   if(!card){
+
     document.body.classList.add('guest');
+
     board.innerHTML='<div class="empty">链接无效或已过期<br><br>请向分享者重新索取该专业的专属链接</div>';
+
     return;
+
   }
+
   // 提取「国别 / 院校 / 专业」用于只读标题
+
   const region=card.closest('.region');
+
   const rEl=region?region.querySelector('.rhead h2'):null;
+
   const regionName=rEl?rEl.textContent:'';
+
   const wrap=card.closest('.cards');
+
   let schoolName='';
+
   if(wrap && wrap.previousElementSibling && wrap.previousElementSibling.classList.contains('school')){
+
     const h3=wrap.previousElementSibling.querySelector('h3');
+
     if(h3) schoolName=h3.textContent;
+
   }
+
   const h4=card.querySelector('h4'); const progName=h4?h4.textContent:'';
+
   card.querySelectorAll('.sharebtn').forEach(b=>b.remove());
+
   // 访客视图不展示任何来源：移除「参考来源」整块（含外链）与题目级逐题来源标注
+
   card.querySelectorAll('.srcblk').forEach(e=>e.remove());
+
   card.querySelectorAll('.q .src').forEach(e=>e.remove());
+
   card.querySelectorAll('.off-src').forEach(e=>e.remove());
+
   // 重建：board 里只剩这一条，其它地区/院校/专业的卡片全部不复存在
+
   board.innerHTML='';
+
   const head=document.createElement('div'); head.className='guest-head';
+
   const crumb=document.createElement('div'); crumb.className='g-crumb';
+
   crumb.textContent=[regionName,schoolName].filter(Boolean).join('  ·  ');
+
   const title=document.createElement('h2'); title.className='g-title'; title.textContent=progName;
+
   head.appendChild(crumb); head.appendChild(title);
+
   board.appendChild(head); board.appendChild(card);
+
   document.body.classList.add('guest');
+
   const tag=document.getElementById('fbarTag'); if(tag) tag.textContent=progName;
+
   const ro=fbar.querySelector('.ro'); if(ro) ro.textContent='只读分享 · 仅此一条 · 无权限访问主看板';
+
   const back=document.getElementById('fback'); if(back) back.remove();
+
   fbar.classList.add('on');
+
 }
+
 document.getElementById('fback').addEventListener('click', ()=>{ if(GUEST_PID) return; clearFocus(); location.hash=''; });
+
 function applyHash(){
+
   if(GUEST_PID){
+
     // 锁死：把地址栏固定回该专属链接，忽略一切 hash 改动，绝不露出主看板
+
     try{ history.replaceState(null,'',location.pathname+'#p='+encodeURIComponent(GUEST_PID)+'&g='+shareSig(GUEST_PID)); }catch(e){}
+
     applyGuest(GUEST_PID); return;
+
   }
+
   const m=location.hash.match(/^#p=(.+)$/);
+
   if(m){ setFocus(decodeURIComponent(m[1])); } else { clearFocus(); }
+
 }
+
 window.addEventListener('hashchange', applyHash);
 
+
+
 /* ============ 账密门逻辑 ============ */
+
 /* 只设密码（无账号）。可设多个密码。注意：纯前端校验，密码写在文件里，
+
    懂技术的人查看源码可绕过——适合「分享给可信的人 + 加一层门槛」，非绝对安全。
+
    如需真正安全，需服务端鉴权（见 GitHub Pages + 服务端方案）。 */
+
 const AUTH = {
+
   enabled: true,
+
   passwords: [ "study2026" ],  // ← 改成你自己的查看密码（可设多个）
+
   sessionHours: 12
+
 };
+
 (function(){
+
   if(!AUTH.enabled) return;
+
   if(GUEST_PID) return;   // 访客专属链接：免密码，直接进入只读单条视图
+
   const KEY="ib_auth_v1";
+
   const ov=document.getElementById('authOverlay');
+
   const err=document.getElementById('authErr');
+
   const p=document.getElementById('authPass');
+
   function ok(){ try{return sessionStorage.getItem(KEY)==="1";}catch(e){return false;} }
+
   function unlock(){ try{sessionStorage.setItem(KEY,"1");}catch(e){} document.body.classList.remove('auth-locked'); ov.style.display='none'; applyHash(); }
+
   if(ok()){ document.body.classList.remove('auth-locked'); ov.style.display='none'; }
+
   else { document.body.classList.add('auth-locked'); ov.style.display='flex'; p.focus(); }
+
   function tryLogin(){
+
     const pw=p.value;
+
     const hit=AUTH.passwords.some(x=>x===pw);
+
     if(hit){ unlock(); } else { err.style.display='block'; p.value=''; p.focus(); }
+
   }
+
   document.getElementById('authBtn').addEventListener('click', tryLogin);
+
   p.addEventListener('keydown', e=>{ if(e.key==="Enter") tryLogin(); });
+
 })();
 
+
+
 applyHash();
+
 </script>
+
 </body>
+
 </html>
+
